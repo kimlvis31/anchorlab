@@ -9,10 +9,16 @@ def main():
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--project")
     parser.add_argument("--smoke", metavar="OUTPUT", help="Save a test capture and close")
-    parser.add_argument("--view", choices=["map", "surface", "compare", "trials"], default="map")
+    parser.add_argument(
+        "--view", choices=["map", "surface", "compare", "trials", "design"], default="map"
+    )
     parser.add_argument("--trial-folder", help="Load an exported trial directory")
     parser.add_argument("--trial-output", help="Export trial bundle during --smoke testing")
+    parser.add_argument("--design-config")
+    parser.add_argument("--design-output", help="Export a design study together with --smoke")
     args = parser.parse_args()
+    if args.design_config or args.design_output:
+        args.view = "design"
     if args.trial_folder:
         args.view = "trials"
     if args.smoke:
@@ -37,7 +43,19 @@ def main():
         w.shutdown()
         return 4
     trials = args.view == "trials"
-    if trials:
+    design = args.view == "design"
+    if design:
+        from .design_dialog import DesignDialog
+        from .design_io import load_config
+
+        dialog = DesignDialog(w.project, auto=False)
+        dialog.setWindowIcon(w.windowIcon())
+        w.shutdown()
+        w = dialog
+        if args.design_config:
+            w.set_config(load_config(args.design_config))
+        w.run()
+    elif trials:
         from .trial_dialog import TrialDialog
 
         dialog = TrialDialog(w.project, auto=False)
@@ -60,8 +78,13 @@ def main():
             if w.busy:
                 QTimer.singleShot(90, capture)
                 return
-            ready = w.result is not None if trials else w.results[w.project["active"]] is not None
+            ready = (
+                w.result is not None if trials or design else w.results[w.project["active"]] is not None
+            )
+            app.processEvents()
             ok = ready and w.grab().save(args.smoke)
+            if ok and design and args.design_output:
+                w.write_run(args.design_output)
             if ok and trials and args.trial_output:
                 w.write_run(args.trial_output)
             w.shutdown()

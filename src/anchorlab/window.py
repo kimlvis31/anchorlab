@@ -236,11 +236,17 @@ class Window(QMainWindow):
         icon.setPixmap(logo().scaledToWidth(32, Qt.TransformationMode.SmoothTransformation))
         top.addWidget(icon)
         top.addWidget(label("AnchorLab", "brand"))
-        top.addWidget(label("  BETA  02", "mark"))
+        top.addWidget(label("  BETA  03", "mark"))
         self.fname = label("", "filename")
         top.addSpacing(18)
         top.addWidget(self.fname)
         top.addStretch()
+        self.design_btn = btn(
+            "배치 설계",
+            self.open_design,
+            "export",
+            "영역과 제약에 맞는 배치를 탐색하고 고장·설치 오차를 비교합니다.",
+        )
         self.trial_btn = btn(
             "측위 알고리즘 비교", self.open_trials, "export", "같은 관측으로 WLS · GN · LM 모의시험"
         )
@@ -252,6 +258,7 @@ class Window(QMainWindow):
             btn("다른 이름으로", lambda: self.save(True), "file"),
             self.export_btn,
             self.trial_btn,
+            self.design_btn,
         ):
             top.addWidget(b)
         shell.addWidget(head)
@@ -487,7 +494,7 @@ class Window(QMainWindow):
         self.fname.setToolTip(str(self.path or name))
         self.fname.setMinimumWidth(0)
         self.fname.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
-        self.fname.setMinimumWidth(130)
+        self.fname.setMinimumWidth(60)
         self.revert.setEnabled(bool(self.history))
 
     def sync(self):
@@ -951,6 +958,19 @@ class Window(QMainWindow):
         self.title()
         self.message("프로젝트 저장 완료")
         return True
+
+    def open_design(self):
+        from .design_dialog import DesignDialog
+
+        dialog = DesignDialog(self.project, self)
+        area = self.screen().availableGeometry()
+        dialog.resize(min(1380, area.width() - 20), min(900, area.height() - 48))
+        if dialog.exec() and dialog.result and dialog.result["recommended"]:
+            self.before()
+            self.project["layouts"][self.project["active"]] = deepcopy(dialog.result["after"]["layout"])
+            self.sync()
+            self.request()
+        dialog.deleteLater()
 
     def open_trials(self):
         from .trial_dialog import TrialDialog

@@ -1,10 +1,14 @@
 # AnchorLab
 
-UWB 수신기 배치를 편집하고 고정 높이 TDoA의 수평 위치 오차를 비교하는 독립 데스크톱 프로그램입니다. **0.2.0b1**은 이론 지도와 비선형 모의시험을 대조하는 Windows x64 로컬 베타입니다. 실제 장비의 측위 성능은 아직 검증하지 않았습니다.
+UWB 수신기 배치를 편집하고 고정 높이 TDoA의 수평 위치 오차를 비교하는 독립 데스크톱 프로그램입니다. **0.3.0b1**은 설치 제약에 맞춰 앵커 배치를 탐색하고 이론 예측과 비선형 모의시험을 대조하는 Windows x64 로컬 베타입니다. 실제 장비의 측위 성능은 아직 검증하지 않았습니다.
 
-[빠른 시작](docs/quickstart.md) · [수학 명세서](docs/theory/Mathematical-Model.md) · [비선형 수학 명세](docs/theory/Nonlinear-Trials.md) · [검증 결과](docs/verification/v0.2.md) · [시스템 구성도](docs/diagrams/AnchorLab_System-v02.drawio)
+[빠른 시작](docs/quickstart.md) · [수학 명세서](docs/theory/Mathematical-Model.md) · [비선형 수학 명세](docs/theory/Nonlinear-Trials.md) · [판정과 설계 수학 명세](docs/theory/Design-and-Screening.md) · [검증 결과](docs/verification/v0.3.md) · [시스템 구성도](docs/diagrams/AnchorLab_System-v03.drawio)
 
-![동일 관측으로 세 측위 방법을 비교하는 화면](docs/images/trials.png)
+![고정 앵커와 설치 제약을 반영한 배치 설계](docs/images/design-constrained.png)
+
+**배치 설계**에서 기존 배치와 탐색 후보를 비교합니다. 평가·설치·금지 다각형, 고정 앵커와 최소 간격을 지정하고 단일 고장 지도 및 설치 좌표 오차를 확인할 수 있습니다. 예제는 기본 배치 A에서 [설계 조건](examples/constrained-design.json)을 여세요. GN 검증에서 채택률이나 목표 달성률이 낮아지면 적용을 보류합니다.
+
+![두 초기점의 판정과 목표 달성률](docs/images/trials-v03.png)
 
 **측위 알고리즘 비교**에서 WLS 1회, Gauss–Newton, Levenberg–Marquardt에 동일한 거리차 관측과 두 초기점을 적용합니다. 목표 달성률에는 계산 실패를 반영합니다. 완료 표본의 RMSE에는 평가 영역을 벗어난 해도 들어갑니다. 시험 폴더를 다시 열어 표본별 결과를 확인할 수 있습니다.
 
@@ -17,6 +21,7 @@ python -m pip install -r requirements/windows-py312.lock
 python -m pip install --no-build-isolation -e .
 python -m anchorlab
 python -m anchorlab --view trials
+python -m anchorlab --design-config examples/constrained-design.json
 python -m pytest -q
 ```
 

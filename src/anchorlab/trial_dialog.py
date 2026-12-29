@@ -37,16 +37,35 @@ from PySide6.QtWidgets import (
     QHeaderView,
 )
 from .window import widget, label, layout, row, btn, Spin, STYLE
-from .trials import simulate, default_options, aggregate, prepare, LIMIT
+from .trials import simulate, default_options, prepare, LIMIT
 from .trial_charts import TrialMaps
+from .quality import trial_quality, KOREAN
 from .trial_io import export_trials, load_trials
 from .charts import num
 from .model import scale_bounds
 
 NAMES = ("WLS · 1회", "Gauss–Newton", "Levenberg–Marquardt")
 METRIC_LABELS = {
-    "miss": ("목표 미달률", "%", "목표 초과 또는 계산 실패 / 모든 시도"),
-    "rmse": ("수평 RMSE", "m", "계산 완료 표본의 거리 오차 제곱평균제곱근"),
+    "screened_success": (
+        "채택 후 목표 달성률",
+        "%",
+        "두 해 모두 완료 · 범위 내 · 일치하고 선택 초기점 오차가 목표 이내인 비율 / 전체",
+    ),
+    "retained": (
+        "두 해 채택률",
+        "%",
+        "두 초기점 모두 완료하고 ±범위 내에서 해 분리 기준 이하인 비율 / 전체",
+    ),
+    "screened_rmse": (
+        "채택 후 RMSE",
+        "m",
+        "두 해 채택 표본에서 선택 초기점의 수평 RMSE · 채택 표본이 없으면 회색",
+    ),
+    "pair_failure": ("두 해 계산 실패율", "%", "두 초기점 중 하나 이상 계산 실패 / 전체"),
+    "pair_outside": ("두 해 범위 이탈률", "%", "두 계산 완료 후 하나 이상 범위 이탈 / 전체"),
+    "pair_disagreement": ("범위 내 불일치율", "%", "두 계산 완료 · 범위 내이면서 해 불일치 / 전체"),
+    "miss": ("원본 목표 미달률", "%", "목표 초과 또는 계산 실패 / 모든 시도"),
+    "rmse": ("원본 RMSE", "m", "계산 완료 표본의 거리 오차 제곱평균제곱근"),
     "ratio": ("RMSE / 이론값", "×", "1보다 크면 모의 오차가 이론값보다 큽니다."),
     "failure": ("계산 실패율", "%", "반복 한도, 특이점 등으로 해를 얻지 못한 비율"),
     "outside": ("평가 영역 이탈률", "%", "계산 완료 중 추정 좌표가 ±범위를 벗어난 비율"),
@@ -129,7 +148,7 @@ class TrialDialog(QDialog):
         top = widget("head")
         bar = layout(top, True, pad=13, gap=10)
         bar.addWidget(label("AnchorLab", "brand"))
-        bar.addWidget(label("  BETA  02", "mark"))
+        bar.addWidget(label("  BETA  03", "mark"))
         bar.addSpacing(12)
         bar.addWidget(label("측위 알고리즘 비교    /    TDoA 모의시험", "fine"))
         bar.addStretch()
@@ -217,7 +236,7 @@ class TrialDialog(QDialog):
         col.addWidget(self.runtime)
         col.addStretch()
         caveat = label(
-            "동일한 관측을 두 초기점에서 풉니다. WLS는 1회 갱신하며 GN과 LM은 반복합니다. 실측 미검증.",
+            "두 해가 범위 안에서 일치해야 채택합니다. WLS는 한 번만 갱신하므로 두 해가 크게 다를 수 있습니다. 실측 미검증.",
             "caution",
         )
         caveat.setWordWrap(True)
@@ -265,10 +284,10 @@ class TrialDialog(QDialog):
         for j, t in enumerate(
             [
                 "알고리즘",
-                "전체 목표 달성",
-                "셀 달성",
+                "채택 후 달성",
+                "원본 달성",
                 "셀 실패",
-                "셀 RMSE (m)",
+                "원본 RMSE (m)",
                 "셀 P95 (m)",
                 "해 분리",
                 "완료 / 시도",
@@ -396,7 +415,8 @@ class TrialDialog(QDialog):
 
     def use_result(self, result, elapsed):
         self.result = result
-        self.totals = aggregate(result)
+
+        self.decisions, self.checked = trial_quality(result, self.project["radius"])
         cfg = result["config"]
         self.progress.setValue(100)
         self.export_btn.setEnabled(True)
@@ -420,7 +440,7 @@ class TrialDialog(QDialog):
         self.metric_box.setVisible(mode != 1)
         self.method.setVisible(mode == 2)
         self.start_index.setVisible(True)
-        self.log.setVisible(key in ("rmse", "ratio", "p95", "bias"))
+        self.log.setVisible(key in ("rmse", "screened_rmse", "ratio", "p95", "bias"))
         if not self.result:
             return
         r = self.result
@@ -430,6 +450,8 @@ class TrialDialog(QDialog):
         values = (
             1.0e2 - r["metrics"]["success"]
             if key == "miss"
+            else self.checked[key]
+            if key in self.checked
             else (self.outside if key == "outside" else r["metrics"][key])
         )
         if mode == 0:
@@ -449,7 +471,7 @@ class TrialDialog(QDialog):
             ]
             if key == "separation":
                 panels = [("두 초기점의 해 분리율", values[m, 0])]
-        log = self.log.isChecked() and key in ("rmse", "ratio", "p95", "bias")
+        log = self.log.isChecked() and key in ("rmse", "screened_rmse", "ratio", "p95", "bias")
         limits = (0.0, 100.0) if unit == "%" else scale_bounds([v for _, v in panels], log)
         anchors = self.project["layouts"][cfg["index"]]["anchors"]
         markers = [(j, a["id"], a["x"], a["y"], a["enabled"]) for j, a in enumerate(anchors)]
@@ -488,7 +510,7 @@ class TrialDialog(QDialog):
 
             row_values = [
                 title,
-                percent(self.totals[2 * k + b]["success"]),
+                percent(np.nanmean(self.checked["screened_success"][k, b])),
                 percent(get("success")),
                 percent(get("failure")),
                 num(get("rmse")),
@@ -506,7 +528,7 @@ class TrialDialog(QDialog):
             )
         else:
             self.warn.setText(
-                f"목표 달성은 계산 완료 및 오차 ≤ {num(self.project['threshold'])} m인 비율입니다.  RMSE와 P95는 완료 표본 기준이며 원거리 해를 포함합니다."
+                f"첫 비율은 전체 채택 후 달성률입니다. 나머지는 선택 셀 원본입니다. 목표 ≤ {num(self.project['threshold'])} m · 원본 RMSE와 P95에 이탈 해 포함"
             )
 
     def show_samples(self):
@@ -531,9 +553,18 @@ class TrialDialog(QDialog):
         initial.setCurrentIndex(self.start_index.currentIndex())
         counts = label("", "quiet")
         l.addLayout(row(method, initial, None, counts))
-        table = QTableWidget(r["config"]["trials"], 7)
+        table = QTableWidget(r["config"]["trials"], 8)
         table.setHorizontalHeaderLabels(
-            ["번호", "종료 상태", "추정 X (m)", "추정 Y (m)", "오차 (m)", "반복", "목표 달성"]
+            [
+                "번호",
+                "종료 상태",
+                "두 해 판정",
+                "추정 X (m)",
+                "추정 Y (m)",
+                "오차 (m)",
+                "반복",
+                "원본 목표",
+            ]
         )
         table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
@@ -542,7 +573,7 @@ class TrialDialog(QDialog):
         l.addWidget(table)
         l.addWidget(
             label(
-                "ok는 계산 완료를 뜻합니다. 실패한 경우에는 마지막 좌표를 남기고 오차 통계에서 제외합니다.",
+                "ok는 한 번의 계산 완료입니다. 두 해 판정은 계산 실패 → 범위 이탈 → 해 불일치 → 채택 순으로 결정합니다.",
                 "quiet",
             )
         )
@@ -559,6 +590,7 @@ class TrialDialog(QDialog):
                     (
                         str(k + 1),
                         str(st),
+                        KOREAN[int(self.decisions[idx[0], j, i, k])],
                         num(pt[0]),
                         num(pt[1]),
                         num(error),

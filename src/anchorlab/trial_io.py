@@ -13,6 +13,7 @@ from typing import Any
 
 import numpy as np
 
+from .quality import trial_quality
 from .storage import load_project, save_project, validate_project
 
 _METRIC_KEYS = (
@@ -152,6 +153,8 @@ def export_trials(folder: str | os.PathLike[str], project: dict, result: dict, p
         with np.errstate(invalid="ignore", divide="ignore"):
             outside = (valid & beyond).sum(-1) * 100.0 / valid.sum(-1)
         csv_metrics = dict(metric_arrays, miss=100.0 - metric_arrays["success"], outside=outside)
+        _, screened = trial_quality(result, project["radius"])
+        csv_metrics.update(screened)
         fields = [
             "method_index",
             "method",
@@ -223,6 +226,7 @@ def export_trials(folder: str | os.PathLike[str], project: dict, result: dict, p
             },
             "arrays": arrays_manifest,
             "array_semantics": {
+                "pair_screen": "retained (%) requires both ok, within radius square and separation <= configured threshold. screened_rmse (m) conditional. screened_success (%) uses all attempts.",
                 "axis": "cell-center coordinates in metres; shared x/y axis",
                 "mask": "True marks cells actually tested; central exclusion and theoretical invalid cells are False",
                 "theory": "theoretical RMSE in metres; NaN is preserved where undefined",
