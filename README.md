@@ -1,20 +1,37 @@
 # AnchorLab
 
-AnchorLab은 UWB 앵커 배치에 따라 측위 오차가 어떻게 달라지는지 비교하기 위한 독립 데스크톱 프로그램입니다.
+UWB 수신기 배치를 편집하고 고정 높이 TDoA의 수평 위치 오차를 비교하는 독립 데스크톱 프로그램입니다. **0.2.0b1**은 이론 지도와 비선형 모의시험을 대조하는 Windows x64 로컬 베타입니다. 실제 장비의 측위 성능은 아직 검증하지 않았습니다.
 
-## 개발 범위
+[빠른 시작](docs/quickstart.md) · [수학 명세서](docs/theory/Mathematical-Model.md) · [비선형 수학 명세](docs/theory/Nonlinear-Trials.md) · [검증 결과](docs/verification/v0.2.md) · [시스템 구성도](docs/diagrams/AnchorLab_System-v02.drawio)
 
-첫 단계에서는 태그 높이를 고정하고 TDoA로 수평 위치를 추정할 때의 기하학적 정밀도 저하 계수(GDOP)와 예상 수평 위치 오차(RMSE)를 계산할 예정입니다. 같은 계산 결과를 2D 히트맵과 3D 곡면으로 표시해 앵커 배치별 차이를 비교합니다.
+![동일 관측으로 세 측위 방법을 비교하는 화면](docs/images/trials.png)
 
-현재는 초기 저장소 구조만 준비된 상태입니다. 실행 프로그램과 자동 설치 스크립트는 아직 제공하지 않습니다.
+**측위 알고리즘 비교**에서 WLS 1회, Gauss–Newton, Levenberg–Marquardt에 동일한 거리차 관측과 두 초기점을 적용합니다. 목표 달성률에는 계산 실패를 반영합니다. 완료 표본의 RMSE에는 평가 영역을 벗어난 해도 들어갑니다. 시험 폴더를 다시 열어 표본별 결과를 확인할 수 있습니다.
 
-## 디렉터리
+## 실행
+
+폴더형 배포본은 ZIP 전체를 풀고 `AnchorLab.exe`를 실행합니다. 소스에서는 아래 가상환경을 활성화한 뒤 저장소 루트에서 실행합니다. Windows Python 3.12 x64에서 시험했습니다.
+
+```powershell
+python -m pip install -r requirements/windows-py312.lock
+python -m pip install --no-build-isolation -e .
+python -m anchorlab
+python -m anchorlab --view trials
+python -m pytest -q
+```
+
+Windows 실행본은 `python -m PyInstaller packaging/anchorlab.spec`으로 생성합니다. 예제와 안내 파일은 배포 폴더에 따로 복사합니다.
+
+## 구성
 
 | 경로 | 용도 |
 | --- | --- |
-| `docs/` | 저장소와 함께 관리하는 설계 문서, 사용 안내, README에 삽입할 이미지 |
-| `setup/` | 추후 추가할 Windows용 `setup.bat`과 셸용 `setup.sh` |
-| `.venv/` | 각 개발자가 로컬에서 생성하는 Python 가상환경. Git 추적 대상에서 제외합니다. |
+| `src/anchorlab/` | 계산 엔진, 격자·통계, 저장, Qt 화면 |
+| `examples/` | 직사각형과 정사각형 배치 예제 |
+| `tests/`, `tools/verification/` | 자동 시험, 재현 검사, 선형·비선형 모의시험 |
+| `packaging/`, `requirements/` | Windows 빌드와 의존성 고정 |
+| `docs/` | 빠른 시작, 검증 범위, 도면과 화면 |
+| `setup/` | 추후 설치 스크립트용 |
 
 ## Python 가상환경 설정
 

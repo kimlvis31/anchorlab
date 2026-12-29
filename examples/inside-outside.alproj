@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "layouts": [
+    {
+      "name": "A",
+      "anchors": [
+        {
+          "id": "A1",
+          "x": -0.25,
+          "y": -0.225,
+          "z": 0.0,
+          "enabled": true,
+          "sigma": 0.001
+        },
+        {
+          "id": "A2",
+          "x": 0.25,
+          "y": -0.225,
+          "z": 0.0,
+          "enabled": true,
+          "sigma": 0.001
+        },
+        {
+          "id": "A3",
+          "x": 0.25,
+          "y": 0.225,
+          "z": 0.0,
+          "enabled": true,
+          "sigma": 0.001
+        },
+        {
+          "id": "A4",
+          "x": -0.25,
+          "y": 0.225,
+          "z": 0.0,
+          "enabled": true,
+          "sigma": 0.001
+        }
+      ]
+    },
+    {
+      "name": "B",
+      "anchors": [
+        {
+          "id": "B1",
+          "x": -0.25,
+          "y": -0.25,
+          "z": 0.0,
+          "enabled": true,
+          "sigma": 0.001
+        },
+        {
+          "id": "B2",
+          "x": 0.25,
+          "y": -0.25,
+          "z": 0.0,
+          "enabled": true,
+          "sigma": 0.001
+        },
+        {
+          "id": "B3",
+          "x": 0.25,
+          "y": 0.25,
+          "z": 0.0,
+          "enabled": true,
+          "sigma": 0.001
+        },
+        {
+          "id": "B4",
+          "x": -0.25,
+          "y": 0.25,
+          "z": 0.0,
+          "enabled": true,
+          "sigma": 0.001
+        }
+      ]
+    }
+  ],
+  "active": 0,
+  "tag_z": 0.0,
+  "radius": 0.75,
+  "step": 0.015,
+  "sigma": 0.001,
+  "noise": "fixed",
+  "rate": 0.1,
+  "threshold": 0.01,
+  "exclude": [
+    0.0,
+    0.0
+  ],
+  "selected": [
+    0.5,
+    0.0
+  ]
+}

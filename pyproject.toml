@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anchorlab"
+version = "0.2.0b1"
+description = "Offline geometry and error explorer for UWB TDoA layouts"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "PySide6-Essentials>=6.6"]
+
+[project.optional-dependencies]
+dev = ["scipy", "pytest", "pytest-qt", "pyinstaller"]
+
+[project.gui-scripts]
+anchorlab = "anchorlab.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-p no:cacheprovider"
+qt_api = "pyside6"

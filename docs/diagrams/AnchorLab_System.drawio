@@ -1,0 +1,975 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="arch" name="01 전체 아키텍처">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="text-1" value="AnchorLab    /    SYSTEM DESIGN                                     01    /    07" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="25" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="text-2" value="전체 아키텍처" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#18334F;fontStyle=1;fontSize=36;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="58" width="1040" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="text-3" value="독립 데스크톱 앱에서 배치 편집, TDoA 계산, 결과 표현을 분리한다. 기존 지게차 프로그램과의 직접 연결은 없다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="119" width="1500" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="stamp" value="베타 구현 반영  ·  2026-12-29" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="45" width="308" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F7F8FA;strokeColor=#B6C1CE;strokeWidth=1.6;fontColor=#52677A;fontSize=18;fontStyle=1;spacing=6;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="52" y="185" width="1110" height="695" as="geometry" />
+        </mxCell>
+        <mxCell id="text-4" value="AnchorLab    /    로컬 애플리케이션" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#25445D;fontStyle=1;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="198" width="900" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="editor" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="258" width="435" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="text-5" value="배치 편집기  ·  PySide6-Essentials" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="266" width="419" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-6" value="window.py · Window / Worker / Relay" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="99" y="304" width="417" height="59" as="geometry" />
+        </mxCell>
+        <mxCell id="views" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="685" y="258" width="435" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="text-7" value="결과 화면  ·  QPainter" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="693" y="266" width="419" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-8" value="charts.py QImage 2D  /  surface.py 자체 3D" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="694" y="304" width="417" height="59" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="window.py  ·  QRunnable 요청 관리 및 결과 연결" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#173450;strokeColor=#173450;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=21;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="457" width="1030" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="engine" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="90" y="670" width="460" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="text-9" value="계산 엔진  ·  NumPy SVD" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="678" width="444" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-10" value="model.py 격자·통계  /  engine.py 예측 계산" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="99" y="716" width="442" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="io" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="670" width="440" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="text-11" value="파일 입출력  ·  storage.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#243C55;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="688" y="678" width="424" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-12" value="프로젝트 저장·열기  /  수치 결과 내보내기" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#243C55;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="689" y="716" width="422" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="설정 사본" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.2111650485436893;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="editor" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="show" value="결과 격자와 비교 통계" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.7888349514563107;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="app" target="views">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="run" value="계산 요청" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.11165048543689321;exitY=1;entryX=0.25;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="app" target="engine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="return" value="ResultGrid" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.75;exitY=0;entryX=0.33495145631067963;entryY=1;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="engine" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="persist" value="저장 / 불러오기" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.7864077669902912;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;" edge="1" parent="1" source="app" target="io">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-13" value="계산 엔진은 화면 없이도 같은 입력으로 검증할 수 있도록 구성한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#36526A;fontStyle=0;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="810" width="1020" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="text-14" value="후속 단계의 확장 지점" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#6E4D15;fontStyle=1;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="192" width="338" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="exp" value="2단계    실험 데이터 분석&#10;기준점과 실측 오차 비교" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFF5DF;strokeColor=#D4AC65;strokeWidth=1.6;fontColor=#804D12;fontSize=18;fontStyle=1;spacing=6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="258" width="338" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="gain" value="3단계    안테나 모델&#10;실측 기반 오차 모델 확장" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFF5DF;strokeColor=#D4AC65;strokeWidth=1.6;fontColor=#804D12;fontSize=18;fontStyle=1;spacing=6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="401" width="338" height="109" as="geometry" />
+        </mxCell>
+        <mxCell id="text-15" value="로컬 파일" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#24445E;fontStyle=1;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="569" width="338" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="files" value="프로젝트  .alproj&#10;설정과 배치&#10;&#10;결과  .npz / .csv" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=18;fontStyle=1;spacing=6;shape=cylinder3;size=16;boundedLbl=1;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="636" width="278" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="file" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;" edge="1" parent="1" source="io" target="files">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#CBD7E2;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="921" width="1496" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="text-16" value="실선은 베타 구성의 호출과 데이터 전달, 점선은 향후 확장이다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#465E76;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="935" width="1300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="text-17" value="베타 구현 반영   D02" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=right;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="935" width="198" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="usecases" name="02 유스케이스">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="text-1" value="AnchorLab    /    SYSTEM DESIGN                                     02    /    07" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="25" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="text-2" value="유스케이스" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#18334F;fontStyle=1;fontSize=36;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="58" width="1040" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="text-3" value="설계자는 여러 배치를 한 프로젝트에서 관리하고 동일한 평가 조건으로 예측 성능을 비교한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="119" width="1500" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="stamp" value="베타 구현 반영  ·  2026-12-29" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="45" width="308" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="system" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#C9D6E2;strokeWidth=1.6;fontColor=#193650;fontSize=18;fontStyle=1;spacing=6;arcSize=3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="302" y="180" width="1246" height="705" as="geometry" />
+        </mxCell>
+        <mxCell id="text-4" value="AnchorLab    /    1단계 사용자 기능" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#193750;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="335" y="195" width="780" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;shape=umlActor;strokeColor=#1A4564;strokeWidth=3;fillColor=#EDF4FB;" vertex="1" parent="1">
+          <mxGeometry x="116" y="446" width="82" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="text-5" value="배치 설계자" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#193750;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="42" y="601" width="230" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="layout" value="배치 설정 및 저장" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;shape=ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="1">
+          <mxGeometry x="411" y="255" width="354" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="text-6" value="앵커 좌표와 활성 여부, 태그 높이, 오차 모델을 설정한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="828" y="255" width="670" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="access0" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.34;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;endArrow=none;strokeWidth=1.8;" edge="1" parent="1" source="actor" target="layout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="run" value="시뮬레이션 실행" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;shape=ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="1">
+          <mxGeometry x="411" y="379" width="354" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="text-7" value="계산 영역과 간격을 정하고 유효한 앵커로 계산한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="828" y="379" width="670" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="access1" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.34;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;endArrow=none;strokeWidth=1.8;" edge="1" parent="1" source="actor" target="run">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inspect" value="위치별 오차 확인" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=20;fontStyle=1;spacing=6;shape=ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="1">
+          <mxGeometry x="411" y="503" width="354" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="text-8" value="2D와 3D에서 동일 격자의 GDOP 또는 수평 RMSE를 확인한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="828" y="503" width="670" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="access2" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.34;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;endArrow=none;strokeWidth=1.8;" edge="1" parent="1" source="actor" target="inspect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="compare" value="배치별 성능 비교" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;shape=ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="1">
+          <mxGeometry x="411" y="627" width="354" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="text-9" value="동일 평가 조건에서 유효 셀 통계와 목표 만족 면적을 비교한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="828" y="627" width="670" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="access3" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.34;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;endArrow=none;strokeWidth=1.8;" edge="1" parent="1" source="actor" target="compare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="export" value="분석 결과 내보내기" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;shape=ellipse;perimeter=ellipsePerimeter;" vertex="1" parent="1">
+          <mxGeometry x="411" y="751" width="354" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="text-10" value="실행 조건과 배치별 결과를 NPZ 및 CSV로 저장한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="828" y="751" width="670" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="access4" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.34;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;endArrow=none;strokeWidth=1.8;" edge="1" parent="1" source="actor" target="export">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#CBD7E2;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="921" width="1496" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="text-11" value="연결선은 설계자가 사용할 수 있는 기능을 나타낸다. 순서와 데이터 이동은 03 데이터 흐름에서 확인한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#465E76;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="935" width="1300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="text-12" value="베타 구현 반영   D02" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=right;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="935" width="198" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="data" name="03 데이터 흐름">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="text-1" value="AnchorLab    /    SYSTEM DESIGN                                     03    /    07" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="25" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="text-2" value="데이터 흐름과 갱신 규칙" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#18334F;fontStyle=1;fontSize=36;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="58" width="1040" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="text-3" value="작업자가 배치를 바꾸는 동안 완료된 요청 중 현재 설정과 일치하는 결과만 화면과 파일에 전달한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="119" width="1500" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="stamp" value="베타 구현 반영  ·  2026-12-29" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="45" width="308" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edit" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="212" width="292" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-4" value="배치 편집" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="68" y="220" width="276" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-5" value="배치 ID, 앵커 XYZ&#10;태그 높이, 격자, 잡음" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="69" y="258" width="274" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="snap" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="455" y="212" width="292" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-6" value="입력 동결" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="463" y="220" width="276" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-7" value="설정 사본과 요청 번호&#10;유효성 및 단위 확인" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="464" y="258" width="274" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="edit" target="snap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="compute" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="850" y="212" width="292" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-8" value="QRunnable 비동기 계산" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="858" y="220" width="276" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-9" value="model.py → engine.py&#10;NumPy SVD / GDOP / RMSE" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="859" y="258" width="274" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="snap" target="compute">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFF5DF;strokeColor=#D4AC65;strokeWidth=1.6;fontColor=#804D12;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="212" width="292" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-10" value="요청 번호 확인" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#804D12;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1253" y="220" width="276" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-11" value="현재 설정 버전과 대조&#10;다르면 폐기" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#804D12;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1254" y="258" width="274" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="compute" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="stale" value="이전 결과 폐기&#10;화면과 통계 유지" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFF5DF;strokeColor=#D4AC65;strokeWidth=1.6;fontColor=#804D12;fontSize=18;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="456" width="292" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="stale1" value="이전 번호" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="check" target="stale">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="결과 배열  /  x, y, gdop, rmse, valid, mask, reason" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#173450;strokeColor=#173450;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=19;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="455" y="455" width="687" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="fresh" value="현재 번호" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0;exitY=0.75;entryX=0.8;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="check" target="result">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1194" y="307.25" />
+              <mxPoint x="1194" y="395" />
+              <mxPoint x="1004.6" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="two" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="700" width="425" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="text-12" value="2D 지도  ·  charts.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="68" y="708" width="409" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-13" value="QImage + QPainter&#10;GDOP 또는 수평 RMSE" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="69" y="746" width="407" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="three" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="588" y="700" width="425" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="text-14" value="3D 곡면  ·  surface.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="596" y="708" width="409" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-15" value="QPainter 소프트웨어 투영&#10;같은 지표 배열을 높이로 표현" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="597" y="746" width="407" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1113" y="700" width="425" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="text-16" value="비교 및 내보내기" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#243C55;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1121" y="708" width="409" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-17" value="공통 영역 통계 및 실패 수&#10;.alproj / NPZ / CSV" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#243C55;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1122" y="746" width="407" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.15;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="result" target="two">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="558.05" y="623" />
+              <mxPoint x="272.5" y="623" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="result" target="three">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.85;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="result" target="out">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1038.95" y="623" />
+              <mxPoint x="1325.5" y="623" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-18" value="지도와 곡면은 같은 셀을 선택한다. 카메라만 움직이면 계산을 다시 요청하지 않는다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#2B5163;fontStyle=0;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="62" y="844" width="1470" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#CBD7E2;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="921" width="1496" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="text-19" value="배치와 결과의 버전을 함께 기록한다. 새 요청이 실패하면 이전 결과를 최신 결과로 내보내지 않는다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#465E76;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="935" width="1300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="text-20" value="베타 구현 반영   D02" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=right;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="935" width="198" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="classes" name="04 클래스">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="text-1" value="AnchorLab    /    SYSTEM DESIGN                                     04    /    07" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="25" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="text-2" value="구현 모듈과 책임" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#18334F;fontStyle=1;fontSize=36;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="58" width="1040" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="text-3" value="베타의 실제 파일과 함수 중심 구조다. 프로젝트와 결과는 사전 및 NumPy 배열로 전달한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="119" width="1500" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="stamp" value="베타 구현 반영  ·  2026-12-29" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="45" width="308" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="validate_project()&#10;load_project() / save_project()" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="195" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-4" value="storage.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="200" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="l" value="example() / parameters()&#10;calc_grid() / stats()" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="625" y="195" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-5" value="model.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="628" y="200" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="predict()&#10;GDOP / RMSE / covariance" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="195" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-6" value="engine.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1193" y="200" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="g" value="Map / Scale&#10;QImage, QPainter" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="465" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-7" value="charts.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="470" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="Window / Worker / Relay&#10;QRunnable 비동기 실행" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="625" y="465" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-8" value="window.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="628" y="470" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="n" value="Surface(QWidget)&#10;QPainter 3D 투영" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="465" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-9" value="surface.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1193" y="470" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp" value="공통 유효 영역&#10;mean / P95 / 목표 달성률" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="735" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-10" value="비교 통계" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="740" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="r" value="x, y, gdop, rmse&#10;valid, mask, reason, cov" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="625" y="735" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-11" value="결과 사전" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="628" y="740" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value=".alproj / results.npz&#10;summary.csv" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=18;fontStyle=1;spacing=6;shape=swimlane;startSize=48;rounded=0;swimlaneFillColor=#ffffff;verticalAlign=top;spacingTop=53;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="735" width="350" height="144" as="geometry" />
+        </mxCell>
+        <mxCell id="text-12" value="입출력 결과" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#173A55;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1193" y="740" width="344" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="owns" value="저장·열기" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="1" source="p" target="l">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="has" value="예측 계산" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="1" source="l" target="a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="grid" value="2D 표시" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.17;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="1" source="l" target="g">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="684.5" y="399" />
+              <mxPoint x="235" y="399" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="noise" value="3D 표시" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.83;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;startArrow=diamond;startFill=1;endArrow=none;" edge="1" parent="1" source="l" target="n">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="915.5" y="399" />
+              <mxPoint x="1365" y="399" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="copy" value="계산 요청" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;" edge="1" parent="1" source="l" target="s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses" value="함수 호출" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.2;exitY=0;entryX=0.9;entryY=1;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;" edge="1" parent="1" source="e" target="s">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="670" />
+              <mxPoint x="940" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="made" value="결과 생성" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;dashed=1;endArrow=open;" edge="1" parent="1" source="e" target="r">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ref" value="배열 전달" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;endArrow=open;" edge="1" parent="1" source="r" target="s">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="compare" value="통계 비교" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;endArrow=open;" edge="1" parent="1" source="cmp" target="r">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#CBD7E2;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="921" width="1496" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="text-13" value="각 파일의 함수·위젯이 책임을 나눈다. 통합 동작과 현장 검증은 별도로 확인한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#465E76;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="935" width="1300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="text-14" value="베타 구현 반영   D02" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=right;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="935" width="198" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq" name="05 실행 순서">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="text-1" value="AnchorLab    /    SYSTEM DESIGN                                     05    /    07" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="25" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="text-2" value="실행 순서와 오래된 결과 차단" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#18334F;fontStyle=1;fontSize=36;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="58" width="1040" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="text-3" value="사용자가 입력을 다시 바꾼 뒤 첫 계산이 뒤늦게 끝나는 상황을 베타에서 재현한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="119" width="1500" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="stamp" value="베타 구현 반영  ·  2026-12-29" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="45" width="308" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="actor0" value="배치 편집기" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="65" y="190" width="270" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="line0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;strokeColor=#A1B6C8;fillColor=none;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="266" width="1" height="587" as="geometry" />
+        </mxCell>
+        <mxCell id="actor1" value="window.py / 실행 관리" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#173450;strokeColor=#173450;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="465" y="190" width="270" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="line1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;strokeColor=#A1B6C8;fillColor=none;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="266" width="1" height="587" as="geometry" />
+        </mxCell>
+        <mxCell id="actor2" value="QRunnable 계산 작업자" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="865" y="190" width="270" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="line2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;strokeColor=#A1B6C8;fillColor=none;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="266" width="1" height="587" as="geometry" />
+        </mxCell>
+        <mxCell id="actor3" value="charts.py / surface.py" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="190" width="270" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="line3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;strokeColor=#A1B6C8;fillColor=none;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="266" width="1" height="587" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="198" y="313" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="t0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="598" y="313" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="msg0" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s0" target="t0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-4" value="배치 A 수정" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#1B455B;fontStyle=1;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="206" y="280" width="388" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="598" y="386" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="998" y="386" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="msg1" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s1" target="t1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-5" value="요청 41 발행" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#1B455B;fontStyle=1;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="606" y="353" width="388" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="198" y="459" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="598" y="459" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="msg2" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2" target="t2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-6" value="배치 B로 변경" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#1B455B;fontStyle=1;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="206" y="426" width="388" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="598" y="532" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="998" y="532" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="msg3" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3" target="t3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-7" value="요청 42 발행" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#1B455B;fontStyle=1;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="606" y="499" width="388" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="998" y="605" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="598" y="605" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="msg4" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="s4" target="t4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-8" value="결과 41 도착" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#1B455B;fontStyle=1;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="606" y="572" width="388" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="998" y="678" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="598" y="678" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="msg5" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="s5" target="t5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-9" value="결과 42 도착" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#1B455B;fontStyle=1;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="606" y="645" width="388" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="598" y="751" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1398" y="751" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="msg6" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s6" target="t6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-10" value="결과 42와 동일한 격자 전달" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#1B455B;fontStyle=1;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="606" y="718" width="788" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1398" y="824" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#466987;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="198" y="824" width="4" height="4" as="geometry" />
+        </mxCell>
+        <mxCell id="msg7" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s7" target="t7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-11" value="선택 좌표와 지표 동기화" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#1B455B;fontStyle=1;fontSize=18;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="206" y="791" width="1188" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" value="41은 폐기하고 42를 기다린다" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFF5DF;strokeColor=#D4AC65;strokeWidth=1.6;fontColor=#804D12;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="540" width="393" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" value="42만 화면에 반영" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="629" width="376" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#CBD7E2;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="921" width="1496" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="text-12" value="요청 번호와 오래된 결과 폐기 동작은 통합 테스트에서 확인한다. 위젯 갱신은 GUI 스레드에서 수행한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#465E76;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="935" width="1300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="text-13" value="베타 구현 반영   D02" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=right;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="935" width="198" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ui" name="06 화면 설계">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="text-1" value="AnchorLab    /    SYSTEM DESIGN                                     06    /    07" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="25" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="text-2" value="베타 화면 구성" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#18334F;fontStyle=1;fontSize=36;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="58" width="1040" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="text-3" value="작업 흐름은 배치 A 복제, 배치 B 수정, 같은 좌표 비교, 재실행으로 이어진다. 수치는 예시다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="119" width="1500" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="stamp" value="베타 구현 반영  ·  2026-12-29" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="45" width="308" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="bar" value="AnchorLab          프로젝트 열기       저장       배치 복제        |        계산 실행        |        결과 내보내기" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#173450;strokeColor=#173450;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=21;fontStyle=1;spacing=6;rounded=0;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="52" y="186" width="1496" height="71" as="geometry" />
+        </mxCell>
+        <mxCell id="side" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F7F8FA;strokeColor=#B6C1CE;strokeWidth=1.6;fontColor=#52677A;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="274" width="304" height="471" as="geometry" />
+        </mxCell>
+        <mxCell id="text-4" value="배치와 앵커" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#173450;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="77" y="295" width="245" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="opt" value="A    0.50 × 0.45 m" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="74" y="358" width="260" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="text-5" value="A1     (-0.250, -0.225)&#10;&#10;A2     ( 0.250, -0.225)&#10;&#10;A3     ( 0.250,  0.225)&#10;&#10;A4     (-0.250,  0.225)&#10;&#10;B    정사각형 비교안" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="437" width="260" height="285" as="geometry" />
+        </mxCell>
+        <mxCell id="view" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#C9D6E2;strokeWidth=1.6;fontColor=#193650;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="377" y="274" width="809" height="471" as="geometry" />
+        </mxCell>
+        <mxCell id="text-6" value="QImage 2D 지도  /  QPainter 3D 곡면  /  배치 비교" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#155D63;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="404" y="299" width="754" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="r0-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="414" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="480" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="546" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="612" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="678" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="744" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="810" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="876" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r8-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="942" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r9-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r10-0" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1074" y="370" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r0-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="414" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="480" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="546" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="612" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="678" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="744" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="810" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="876" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r8-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="942" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r9-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r10-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1074" y="427" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r0-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="414" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="480" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="546" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="612" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="678" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="744" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="810" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="876" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r8-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="942" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r9-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r10-2" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1074" y="484" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r0-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="414" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="480" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="546" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="612" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="678" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="744" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="810" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="876" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r8-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="942" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r9-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r10-3" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1074" y="541" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r0-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="414" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="480" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="546" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="612" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="678" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="744" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="810" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="876" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r8-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="942" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r9-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="r10-4" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=15;fontStyle=1;spacing=6;rounded=0;strokeColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1074" y="598" width="66" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="A-1_-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#173450;strokeColor=#173450;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="679" y="423" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="A-1_1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#173450;strokeColor=#173450;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="679" y="587" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="A1_-1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#173450;strokeColor=#173450;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="861" y="423" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="A1_1" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#173450;strokeColor=#173450;strokeWidth=1.6;fontColor=#FFFFFF;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="861" y="587" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="text-7" value="드래그 이동·회전   ·   휠 확대   ·   클릭 선택" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#33546F;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="398" y="670" width="750" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="props" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F7F8FA;strokeColor=#B6C1CE;strokeWidth=1.6;fontColor=#52677A;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1207" y="274" width="341" height="471" as="geometry" />
+        </mxCell>
+        <mxCell id="text-8" value="입력 및 선택점" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#173450;fontStyle=1;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="295" width="299" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="text-9" value="태그 높이      0 m&#10;&#10;표준편차       0.001 m&#10;&#10;평가 영역      ±3 m&#10;&#10;격자 간격      0.05 m&#10;&#10;검산 좌표      (1, 0) m&#10;&#10;GDOP            37.9983&#10;&#10;예상 RMSE     0.037998 m" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="355" width="300" height="349" as="geometry" />
+        </mxCell>
+        <mxCell id="stats" value="유효 셀 수       |       계산 불가 수       |       면적 달성률       |       공간 P95       |       모델과 실행 버전" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=19;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="771" width="1496" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#CBD7E2;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="921" width="1496" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="text-10" value="각 배치의 색 범위를 고정해 비교한다. 설치 높이와 오차 높이를 분리하고 모든 길이는 m로 표시한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#465E76;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="935" width="1300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="text-11" value="베타 구현 반영   D02" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=right;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="935" width="198" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="math" name="07 계산 검증">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="text-1" value="AnchorLab    /    SYSTEM DESIGN                                     07    /    07" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="25" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="text-2" value="계산과 검증의 경계" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#18334F;fontStyle=1;fontSize=36;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="58" width="1040" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="text-3" value="기하학적 증폭계수와 가정한 오차를 구분한다. 측정 자료를 확보하기 전까지 현장 정확도 판정은 보류한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#36526A;fontStyle=0;fontSize=20;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="119" width="1500" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="stamp" value="베타 구현 반영  ·  2026-12-29" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#F2F5F9;strokeColor=#B5C5D6;strokeWidth=1.6;fontColor=#243C55;fontSize=17;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="45" width="308" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="in" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="202" width="390" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-4" value="01    입력 확인" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="68" y="210" width="374" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-5" value="미터 단위, 높이, 유효 앵커 수&#10;거리 환산 표준편차 확인" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="69" y="248" width="372" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="h" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="605" y="202" width="390" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-6" value="02    방향과 거리차" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="613" y="210" width="374" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-7" value="3D 거리로 XY 미분값 U 계산&#10;기준 차분행렬 D로 H = DU 구성" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="614" y="248" width="372" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="in" target="h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cov" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#EAF1FD;strokeColor=#88A8DE;strokeWidth=1.6;fontColor=#214675;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="202" width="390" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-8" value="03    잡음 모델" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1158" y="210" width="374" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-9" value="앵커 공분산을 거리차로 변환&#10;R = D Σ Dᵀ" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#214675;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1159" y="248" width="372" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="h" target="cov">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="solve" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="470" width="390" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-10" value="04    수치 계산" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1158" y="478" width="374" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-11" value="NumPy SVD 및 순위·조건수 확인" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1159" y="516" width="372" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cov" target="solve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="605" y="470" width="390" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-12" value="05    셀별 결과" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="613" y="478" width="374" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-13" value="기하 GDOP, 수평 RMSE&#10;방향별 오차와 타원" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="614" y="516" width="372" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="solve" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="test" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#E0F4EF;strokeColor=#61B6A2;strokeWidth=1.6;fontColor=#0C534A;fontSize=20;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="470" width="390" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="text-14" value="06    별도 검산" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=1;fontSize=21;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="68" y="478" width="374" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="text-15" value="독립 검산 및 테스트로 확인&#10;현장 정확도는 별도 실측 필요" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#0C534A;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="69" y="516" width="372" height="77" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="out" target="test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="invalid" value="계산 불가 또는 불안정&#10;사유 코드와 개수 기록" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFF5DF;strokeColor=#D4AC65;strokeWidth=1.6;fontColor=#804D12;fontSize=18;fontStyle=1;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="730" width="390" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="fail" value="특이 또는 불안정" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="solve" target="invalid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="future" value="2단계 독립 검증점 실험&#10;기준 좌표의 불확도와 누락률 포함" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;rounded=1;arcSize=10;fillColor=#FFF5DF;strokeColor=#D4AC65;strokeWidth=1.6;fontColor=#804D12;fontSize=18;fontStyle=1;spacing=6;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="730" width="390" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="real" value="실험 계획으로 전달" style="fontFamily=Malgun Gothic;whiteSpace=nowrap;html=0;verticalAlign=middle;edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#52718B;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;fontSize=16;fontColor=#244260;labelBackgroundColor=#FFFFFF;dashed=1;" edge="1" parent="1" source="test" target="future">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text-16" value="유효하지 않은 셀에 0을 대입하지 않는다.&#10;목표 달성 면적의 분모에 포함하고&#10;유효 셀 통계와 따로 보고한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=center;fontColor=#24445D;fontStyle=1;fontSize=19;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="548" y="724" width="506" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;fillColor=#CBD7E2;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="921" width="1496" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="text-17" value="동일 독립 잡음에서는 RMSE = σ × GDOP. 서로 다른 잡음에서는 실제 공분산으로 RMSE를 별도 계산한다." style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=left;fontColor=#465E76;fontStyle=0;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52" y="935" width="1300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="text-18" value="베타 구현 반영   D02" style="fontFamily=Malgun Gothic;whiteSpace=wrap;html=0;verticalAlign=middle;text;fillColor=none;strokeColor=none;align=right;fontColor=#0F786C;fontStyle=1;fontSize=17;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="935" width="198" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
