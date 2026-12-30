@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anchorlab"
-version = "0.3.0b1"
-description = "Offline geometry and error explorer for UWB TDoA layouts"
+version = "1.0.0"
+description = "Offline geometry and error explorer for UWB TDoA and independent ranges"
 requires-python = ">=3.11"
 dependencies = ["numpy>=2.0", "PySide6-Essentials>=6.6"]
 
@@ -17,6 +17,9 @@ anchorlab = "anchorlab.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+anchorlab = ["data/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

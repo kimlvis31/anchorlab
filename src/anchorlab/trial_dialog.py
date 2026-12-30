@@ -148,7 +148,7 @@ class TrialDialog(QDialog):
         top = widget("head")
         bar = layout(top, True, pad=13, gap=10)
         bar.addWidget(label("AnchorLab", "brand"))
-        bar.addWidget(label("  BETA  03", "mark"))
+        bar.addWidget(label("   1.0", "mark"))
         bar.addSpacing(12)
         bar.addWidget(label("측위 알고리즘 비교    /    TDoA 모의시험", "fine"))
         bar.addStretch()

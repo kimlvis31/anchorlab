@@ -7,10 +7,28 @@ from pathlib import Path
 from threading import Event
 
 import numpy as np
-from PySide6.QtCore import Qt, QObject, QRunnable, QThreadPool, Signal, QTimer, QLocale, QPointF
-from PySide6.QtGui import QKeySequence, QShortcut, QPixmap, QPainter, QColor, QIcon, QPen
+from PySide6.QtCore import (
+    Qt,
+    QObject,
+    QRunnable,
+    QThreadPool,
+    Signal,
+    QTimer,
+    QLocale,
+    QPointF,
+)
+from PySide6.QtGui import (
+    QKeySequence,
+    QShortcut,
+    QPixmap,
+    QPainter,
+    QColor,
+    QIcon,
+    QPen,
+)
 from PySide6.QtWidgets import (
     QMainWindow,
+    QWidget,
     QApplication,
     QLabel,
     QHBoxLayout,
@@ -233,14 +251,15 @@ class Window(QMainWindow):
         top = layout(head, True, 0, 9)
         top.setContentsMargins(16, 10, 17, 10)
         icon = QLabel()
-        icon.setPixmap(logo().scaledToWidth(32, Qt.TransformationMode.SmoothTransformation))
+        icon.setPixmap(
+            logo().scaledToWidth(32, Qt.TransformationMode.SmoothTransformation)
+        )
         top.addWidget(icon)
         top.addWidget(label("AnchorLab", "brand"))
-        top.addWidget(label("  BETA  03", "mark"))
+        top.addWidget(label("   1.0", "mark"))
         self.fname = label("", "filename")
         top.addSpacing(18)
-        top.addWidget(self.fname)
-        top.addStretch()
+        top.addWidget(self.fname, 1)
         self.design_btn = btn(
             "배치 설계",
             self.open_design,
@@ -248,7 +267,10 @@ class Window(QMainWindow):
             "영역과 제약에 맞는 배치를 탐색하고 고장·설치 오차를 비교합니다.",
         )
         self.trial_btn = btn(
-            "측위 알고리즘 비교", self.open_trials, "export", "같은 관측으로 WLS · GN · LM 모의시험"
+            "측위 알고리즘 비교",
+            self.open_trials,
+            "export",
+            "같은 관측으로 WLS · GN · LM 모의시험",
         )
         self.export_btn = btn("결과 내보내기", self.export, "export")
         for b in (
@@ -259,6 +281,12 @@ class Window(QMainWindow):
             self.export_btn,
             self.trial_btn,
             self.design_btn,
+            btn(
+                "절대거리 연구실",
+                self.open_research,
+                "export",
+                "정사각형 오차 역전 · 단면 · 거리 로그",
+            ),
         ):
             top.addWidget(b)
         shell.addWidget(head)
@@ -276,6 +304,8 @@ class Window(QMainWindow):
         main = layout(pad=12, gap=9)
         workspace.addLayout(main, 1)
         self.build_chart(main)
+        aside.addWidget(self.polar.side)
+        aside.addStretch()
         self.notice = label("", "quiet")
         self.notice.setMinimumWidth(0)
         self.notice.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
@@ -297,17 +327,26 @@ class Window(QMainWindow):
     def build_side(self, a):
         self.revert = btn("실행 취소", self.undo, "small", "Ctrl+Z")
         a.addLayout(row(label("앵커 배치", "heading"), None, self.revert))
-        self.ab = [btn("배치 " + s, lambda j=i: self.switch(j), check=True) for i, s in enumerate("AB")]
-        a.addLayout(row(*self.ab, btn("복제 →", self.clone, tip="선택 배치를 다른 배치에 복사")))
+        self.ab = [
+            btn("배치 " + s, lambda j=i: self.switch(j), check=True)
+            for i, s in enumerate("AB")
+        ]
+        a.addLayout(
+            row(*self.ab, btn("복제 →", self.clone, tip="선택 배치를 다른 배치에 복사"))
+        )
         self.table = QTableWidget(0, 5)
         self.table.setHorizontalHeaderLabels(["ID", "X", "Y", "Z", "σ"])
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
         self.table.horizontalHeader().setMinimumSectionSize(38)
         self.table.verticalHeader().hide()
         self.table.verticalHeader().setDefaultSectionSize(31)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
-        self.table.setToolTip("ID의 체크로 활성화 · 좌표와 σ는 m 단위 · 셀을 더블클릭해 편집")
+        self.table.setToolTip(
+            "ID의 체크로 활성화 · 좌표와 σ는 m 단위 · 셀을 더블클릭해 편집"
+        )
         self.table.itemChanged.connect(self.table_changed)
         a.addWidget(self.table)
         a.addLayout(
@@ -343,11 +382,16 @@ class Window(QMainWindow):
         add("거리 비율 (%)", "rate", 0.000001, 100, 6, 0.01)
         add("태그 높이 (m)", "tag_z", -100, 100, 4, 0.1)
         a.addWidget(widget("ruler"))
+        self.grid_controls = QWidget()
+        a.addWidget(self.grid_controls)
+        a = layout(self.grid_controls, gap=10)
         a.addWidget(label("평가 영역", "heading"))
         add("X, Y 범위 ± (m)", "radius", 0.1, 100, 4, 0.1)
         self.radius_slider = QSlider(Qt.Orientation.Horizontal)
         self.radius_slider.setRange(-1000, 2000)
-        self.radius_slider.valueChanged.connect(lambda z: self.set_radius(10 ** (z / 1000)))
+        self.radius_slider.valueChanged.connect(
+            lambda z: self.set_radius(10 ** (z / 1000))
+        )
         a.addWidget(self.radius_slider)
         add("목표 격자 간격 (m)", "step", 0.0001, 100, 4, 0.005)
         add("목표 RMSE (m)", "threshold", 0, 10000, 5, 0.01)
@@ -369,24 +413,29 @@ class Window(QMainWindow):
         self.detail = label("", "quiet")
         self.detail.setWordWrap(True)
         a.addWidget(self.detail)
-        a.addStretch()
 
     def build_chart(self, main):
         self.tabs = [
             btn(s, lambda j=i: self.change_view(j), check=True)
-            for i, s in enumerate(["2D 지도", "3D 곡면", "배치 비교"])
+            for i, s in enumerate(["2D 지도", "3D 곡면", "배치 비교", "방위각"])
         ]
         self.metric_key = QComboBox()
         self.metric_key.addItems(["RMSE (m)", "GDOP (×)"])
         self.log = QCheckBox("로그 척도")
         self.log.setChecked(True)
+        self.polar_log = False
+        self.map_log = True
         self.live = label("계산 중", "live")
         self.lock_scale = QCheckBox("범례 고정")
-        self.lock_scale.setToolTip("현재 범위를 유지합니다. 범위 밖 값은 양 끝색으로 표시합니다.")
+        self.lock_scale.setToolTip(
+            "현재 범위를 유지합니다. 범위 밖 값은 양 끝색으로 표시합니다."
+        )
         self.lock_scale.toggled.connect(self.render)
         self.limits_cache = {}
         self.diff = QCheckBox("A−B 지도")
-        self.diff.setToolTip("두 배치가 모두 유효한 셀에서 A−B를 선형 척도로 표시합니다.")
+        self.diff.setToolTip(
+            "두 배치가 모두 유효한 셀에서 A−B를 선형 척도로 표시합니다."
+        )
         self.diff.toggled.connect(self.render)
         self.stop_btn = btn("계산 취소", self.stop_or_retry, "small")
         self.stop_btn.hide()
@@ -411,7 +460,16 @@ class Window(QMainWindow):
         self.z.setFixedWidth(95)
         self.z.valueChanged.connect(self.height_change)
         box.addLayout(
-            row(self.gridinfo, None, self.diff, self.height_text, self.z, 8, self.stop_btn, self.live)
+            row(
+                self.gridinfo,
+                None,
+                self.diff,
+                self.height_text,
+                self.z,
+                8,
+                self.stop_btn,
+                self.live,
+            )
         )
         self.stack = QStackedWidget()
         box.addWidget(self.stack, 1)
@@ -431,7 +489,13 @@ class Window(QMainWindow):
             self.stack.addWidget(w)
         for w in (self.map, self.surface, *self.both):
             w.picked.connect(self.pick)
-            w.zoomRequested.connect(lambda factor: self.set_radius(self.project["radius"] * factor))
+            w.zoomRequested.connect(
+                lambda factor: self.set_radius(self.project["radius"] * factor)
+            )
+        from .polar_panel import PolarPanel
+
+        self.polar = PolarPanel(self.project["radius"])
+        self.stack.addWidget(self.polar)
         self.map.moved.connect(self.move_anchor)
         self.scale = Scale()
         box.addWidget(self.scale)
@@ -446,8 +510,10 @@ class Window(QMainWindow):
         cards = layout(horiz=True, gap=8)
         main.addLayout(cards)
         self.cards = []
+        self.tiles = []
         for title in ("선택점 RMSE", "선택점 GDOP", "공간 P95", "목표 이내 면적"):
             tile = widget()
+            self.tiles.append(tile)
             l = layout(tile, pad=11, gap=2)
             title_widget = label(title, "quiet")
             val = label("—", "value")
@@ -465,12 +531,36 @@ class Window(QMainWindow):
         self.height_text.setText(f"높이 ×{v / 100:g}")
 
     def reset_view(self):
+        if self.view == 3:
+            self.polar.reset(self.project["radius"])
+            return
+        self.reset_map_view()
+
+    def reset_map_view(self):
         for item in (self.map, self.surface, self.delta_map, *self.both):
             item.reset_view()
         self.z.setValue(100)
 
     def change_view(self, i):
+        polar = i == 3
+        if polar != (self.view == 3):
+            if polar:
+                self.map_log = self.log.isChecked()
+            else:
+                self.polar_log = self.log.isChecked()
+            self.log.blockSignals(True)
+            self.log.setChecked(self.polar_log if polar else self.map_log)
+            self.log.blockSignals(False)
         self.view = i
+        for item in (
+            self.scale,
+            self.summary,
+            self.grid_controls,
+            self.lock_scale,
+            *self.tiles,
+        ):
+            item.setVisible(not polar)
+        self.polar.side.setVisible(polar)
         for j, b in enumerate(self.tabs):
             b.setChecked(i == j)
         self.diff.setVisible(i == 2)
@@ -481,16 +571,21 @@ class Window(QMainWindow):
                 "클릭  지점 조회     ·     앵커 드래그  이동     ·     휠  확대     ·     가운데 버튼  이동     ·     Ctrl + 휠  범위 조절",
                 "왼쪽 드래그  회전     ·     가운데 버튼  이동     ·     휠  계산 범위 조절     ·     클릭  지점 조회",
                 "공통 색상 범위     ·     휠  동시 확대     ·     가운데 버튼  동시 이동     ·     클릭  같은 좌표 비교",
+                "클릭 또는 드래그로 방향 선택    ·    오른쪽 0°에서 반시계 방향    ·    최소·최대 버튼으로 해당 방향 이동",
             ][i]
         )
         self.render()
 
     def anchors(self, i=None):
-        return self.project["layouts"][self.project["active"] if i is None else i]["anchors"]
+        return self.project["layouts"][self.project["active"] if i is None else i][
+            "anchors"
+        ]
 
     def title(self):
         name = self.path.name if self.path else "새 프로젝트"
-        self.fname.setText(("●  " if self.dirty else "") + name[:24] + "    /    TDoA  ·  XY")
+        self.fname.setText(
+            ("●  " if self.dirty else "") + name[:24] + "    /    TDoA  ·  XY"
+        )
         self.fname.setToolTip(str(self.path or name))
         self.fname.setMinimumWidth(0)
         self.fname.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
@@ -523,14 +618,22 @@ class Window(QMainWindow):
                 if j == 0:
                     item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
                     item.setCheckState(
-                        Qt.CheckState.Checked if a["enabled"] else Qt.CheckState.Unchecked
+                        Qt.CheckState.Checked
+                        if a["enabled"]
+                        else Qt.CheckState.Unchecked
                     )
                 else:
                     item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                     if j == 4 and p["noise"] != "per_anchor":
                         item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
-                        item.setText(f"{p['sigma']:.6g}" if p["noise"] == "fixed" else "—")
-                        item.setToolTip("공통 σ 적용" if p["noise"] == "fixed" else "지점별 거리 × 비율")
+                        item.setText(
+                            f"{p['sigma']:.6g}" if p["noise"] == "fixed" else "—"
+                        )
+                        item.setToolTip(
+                            "공통 σ 적용"
+                            if p["noise"] == "fixed"
+                            else "지점별 거리 × 비율"
+                        )
                         item.setForeground(QColor("#8799aa"))
                 t.setItem(i, j, item)
         self.title()
@@ -571,7 +674,11 @@ class Window(QMainWindow):
             return self.message("최대 8개까지 추가할 수 있습니다.")
         self.before()
         code = "AB"[self.project["active"]]
-        name = next(code + str(i) for i in range(1, 10) if all(a["id"] != code + str(i) for a in rows))
+        name = next(
+            code + str(i)
+            for i in range(1, 10)
+            if all(a["id"] != code + str(i) for a in rows)
+        )
         rows.append(
             dict(
                 id=name,
@@ -613,7 +720,9 @@ class Window(QMainWindow):
                 self.guarded = True
                 item.setText(str(a[k]))
                 self.guarded = False
-                return self.message("좌표는 ±100 m, σ는 0.000001~1000 m 범위로 입력하세요.")
+                return self.message(
+                    "좌표는 ±100 m, σ는 0.000001~1000 m 범위로 입력하세요."
+                )
         if a[k] == v:
             return
         self.before()
@@ -643,7 +752,9 @@ class Window(QMainWindow):
         self.before()
         self.project[k] = v
         if k == "radius":
-            self.project["step"] = max(math.ceil(v * 25 - 1e-9) / 10000, min(v, self.project["step"]))
+            self.project["step"] = max(
+                math.ceil(v * 25 - 1e-9) / 10000, min(v, self.project["step"])
+            )
             for m in (self.map, self.delta_map, *self.both):
                 m.reset_view()
         self.sync()
@@ -697,10 +808,15 @@ class Window(QMainWindow):
         self.stop_btn.show()
         self.results = [None, None]
         self.delay.start(ms)
-        self.status_text()
+        if self.view == 3:
+            self.render()
+        else:
+            self.status_text()
 
     def start_job(self):
-        self.pool.start(Worker(self.seq, deepcopy(self.project), self.cancel, self.relay))
+        self.pool.start(
+            Worker(self.seq, deepcopy(self.project), self.cancel, self.relay)
+        )
 
     def accept_result(self, seq, data, errors):
         if seq != self.seq or self.closing:
@@ -715,15 +831,36 @@ class Window(QMainWindow):
     def compare_stats(self):
         common = None
         if all(d is not None for d in self.results):
-            common = np.logical_and.reduce([d["mask"] & d["valid"] for d in self.results])
+            common = np.logical_and.reduce(
+                [d["mask"] & d["valid"] for d in self.results]
+            )
         return [
-            stats(d, self.project["threshold"], common) if d is not None else {} for d in self.results
+            stats(d, self.project["threshold"], common) if d is not None else {}
+            for d in self.results
         ]
 
     def render(self):
         i = self.project["active"]
         r = self.project["radius"]
         metric = ["rmse", "gdop"][self.metric_key.currentIndex()]
+        self.stop_btn.setVisible(
+            self.view != 3 and (self.busy or self.errors[0] == "계산 취소됨")
+        )
+        self.export_btn.setEnabled(
+            self.view == 3
+            or (not self.busy and all(v is not None for v in self.results))
+        )
+        if self.view == 3:
+            self.stack.setCurrentWidget(self.polar)
+            self.log.setEnabled(True)
+            self.polar.refresh(self.project, metric, self.log.isChecked())
+            self.gridinfo.setText("방위각별 오차    ·    0.1° 간격    ·    3,600방향")
+            self.live.setText("원주 직접 계산")
+            self.limit.setText("국소 선형 예측  ·  실측 미검증")
+            self.limit.setStyleSheet("")
+            self.limit.setToolTip("")
+            self.status_text()
+            return
         d = self.results[i]
         both = self.view == 2
         difference = both and self.diff.isChecked()
@@ -753,12 +890,19 @@ class Window(QMainWindow):
             self.limits_cache.clear()
         elif any(self.results) and (not difference or delta is not None):
             limits = self.limits_cache.setdefault(key, limits)
-        self.scale.data = (*limits, log, ("Δ " if difference else "") + self.metric_key.currentText())
+        self.scale.data = (
+            *limits,
+            log,
+            ("Δ " if difference else "") + self.metric_key.currentText(),
+        )
         self.scale.update()
         self.stack.setCurrentIndex(self.view)
         data = self.compare_stats()
         for j in idx:
-            a = [(k, t["id"], t["x"], t["y"], t["enabled"]) for k, t in enumerate(self.anchors(j))]
+            a = [
+                (k, t["id"], t["x"], t["y"], t["enabled"])
+                for k, t in enumerate(self.anchors(j))
+            ]
             t = self.results[j]
             s = data[j]
             title = ""
@@ -768,7 +912,8 @@ class Window(QMainWindow):
                 if t is None or not s["valid"]:
                     self.stack.setCurrentIndex(3)
                     self.empty.setText(
-                        self.errors[j] or ("계산 중" if self.busy else "표시할 유효 셀이 없습니다.")
+                        self.errors[j]
+                        or ("계산 중" if self.busy else "표시할 유효 셀이 없습니다.")
                     )
                 else:
                     self.surface.set_data(
@@ -803,14 +948,20 @@ class Window(QMainWindow):
             + f"    ·    ±{r:g} m"
             + (f"    ·    {n} × {n}    ·    셀 {num(2 * r / n)} m" if n else "")
         )
-        self.live.setText("계산 중" if self.busy else ("입력 확인" if any(self.errors) else "계산 완료"))
+        self.live.setText(
+            "계산 중"
+            if self.busy
+            else ("입력 확인" if any(self.errors) else "계산 완료")
+        )
         s = stats(d, self.project["threshold"]) if d is not None else {}
         if s:
             self.card(2, num(s["p95"]) + " m", f"평균 {num(s['mean'])} m")
             self.card(3, num(s["percent"]) + " %", f"{s['hits']:,} / {s['total']:,} 셀")
             info = f"유효 {s['valid']:,}    ·    무효 {s['invalid']:,}    ·    제외 {s['excluded']:,}    ·    조건수 경고 {s['warnings']:,}    ·    최대 {num(s['maximum'])} m"
             if both and all(data):
-                valid = np.logical_and.reduce([v["mask"] & v["valid"] for v in self.results])
+                valid = np.logical_and.reduce(
+                    [v["mask"] & v["valid"] for v in self.results]
+                )
                 info = f"공통 유효 {valid.sum():,} 셀    ·    평균 RMSE   A {num(data[0]['mean'])} m   /   B {num(data[1]['mean'])} m    ·    하단 통계는 배치 {'AB'[i]} 기준"
             if not both:
                 areas = zone_stats(d, self.anchors())
@@ -849,14 +1000,18 @@ class Window(QMainWindow):
         d = points[i]
         self.delta_map.focus = xy
         self.delta_map.update()
-        self.surface.selected = xy if max(map(abs, xy)) <= p["radius"] and d and d["valid"] else None
+        self.surface.selected = (
+            xy if max(map(abs, xy)) <= p["radius"] and d and d["valid"] else None
+        )
         if self.view == 1:
             self.surface.update()
         where = inside(hull(self.anchors()), *xy)
         zone = "" if where is None else ("내부" if where else "외부")
         txt = f"({num(xy[0])}, {num(xy[1])}) m  {zone}"
         warn = warning(p, i)
-        self.limit.setText(("비선형 시험 주의  ·  " if warn else "") + "국소 선형 예측  ·  실측 미검증")
+        self.limit.setText(
+            ("비선형 시험 주의  ·  " if warn else "") + "국소 선형 예측  ·  실측 미검증"
+        )
         self.limit.setStyleSheet("color:#ae410c;font-weight:bold;" if warn else "")
         self.limit.setToolTip(
             "일부 초기점에서 비선형 해가 크게 벗어났습니다. 미시험 조건에도 오차가 발생할 수 있습니다."
@@ -878,10 +1033,19 @@ class Window(QMainWindow):
             for j, v in enumerate(points)
         )
         if all(v and v["valid"] for v in points):
-            self.point_info += f"    ·    A−B  {num(points[0]['rmse'] - points[1]['rmse'])} m"
+            self.point_info += (
+                f"    ·    A−B  {num(points[0]['rmse'] - points[1]['rmse'])} m"
+            )
         self.status_text()
 
     def status_text(self):
+        if self.view == 3:
+            self.notice.setText(
+                "지도 범위와 중앙 제외 영역은 적용하지 않습니다. P95는 유효 방향 기준입니다."
+            )
+            self.notice.setToolTip(self.notice.text())
+            return
+        self.notice.setToolTip("")
         self.notice.setText(
             "계산 중입니다. 완료 후 지도가 갱신됩니다."
             if self.busy
@@ -921,12 +1085,15 @@ class Window(QMainWindow):
         self.results = [None, None]
         self.errors = ["", ""]
         self.sync()
-        self.reset_view()
+        self.reset_map_view()
+        self.polar.reset(p["radius"])
         self.request(0)
         self.render()
 
     def open_dialog(self):
-        path, _ = QFileDialog.getOpenFileName(self, "프로젝트 열기", "", "AnchorLab (*.alproj)")
+        path, _ = QFileDialog.getOpenFileName(
+            self, "프로젝트 열기", "", "AnchorLab (*.alproj)"
+        )
         if path and self.may_replace():
             self.open_file(path)
 
@@ -943,7 +1110,10 @@ class Window(QMainWindow):
         path = self.path
         if choose or not path:
             f, _ = QFileDialog.getSaveFileName(
-                self, "프로젝트 저장", str(path or "AnchorLab.alproj"), "AnchorLab (*.alproj)"
+                self,
+                "프로젝트 저장",
+                str(path or "AnchorLab.alproj"),
+                "AnchorLab (*.alproj)",
             )
             if not f:
                 return False
@@ -967,9 +1137,21 @@ class Window(QMainWindow):
         dialog.resize(min(1380, area.width() - 20), min(900, area.height() - 48))
         if dialog.exec() and dialog.result and dialog.result["recommended"]:
             self.before()
-            self.project["layouts"][self.project["active"]] = deepcopy(dialog.result["after"]["layout"])
+            self.project["layouts"][self.project["active"]] = deepcopy(
+                dialog.result["after"]["layout"]
+            )
             self.sync()
             self.request()
+        dialog.deleteLater()
+
+    def open_research(self):
+        from .research_dialog import ResearchDialog
+
+        dialog = ResearchDialog(self.project, self)
+        area = self.screen().availableGeometry()
+        dialog.resize(min(1350, area.width() - 20), min(875, area.height() - 48))
+        dialog.exec()
+        dialog.shutdown()
         dialog.deleteLater()
 
     def open_trials(self):
@@ -982,10 +1164,15 @@ class Window(QMainWindow):
         dialog.deleteLater()
 
     def write_run(self, folder):
+        if self.view == 3:
+            return self.polar.write_run(folder)
         if self.busy:
             raise ValueError("계산이 완료된 후 내보낼 수 있습니다.")
         dest = export_run(
-            folder, self.project, self.results, ["rmse", "gdop"][self.metric_key.currentIndex()]
+            folder,
+            self.project,
+            self.results,
+            ["rmse", "gdop"][self.metric_key.currentIndex()],
         )
         report = dict(
             views="difference"
@@ -1008,7 +1195,7 @@ class Window(QMainWindow):
         return dest
 
     def export(self):
-        if self.busy:
+        if self.busy and self.view != 3:
             return
         folder = QFileDialog.getExistingDirectory(self, "결과를 저장할 폴더")
         if not folder:

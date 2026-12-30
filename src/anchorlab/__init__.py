@@ -1,3 +1,3 @@
 """AnchorLab desktop tools."""
 
-__version__ = "0.3.0b1"
+__version__ = "1.0.0"

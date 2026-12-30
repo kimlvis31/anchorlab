@@ -120,7 +120,7 @@ class DesignDialog(QDialog):
         head = widget("head")
         bar = layout(head, True, pad=11, gap=9)
         bar.addWidget(label("AnchorLab", "brand"))
-        bar.addWidget(label("  BETA  03", "mark"))
+        bar.addWidget(label("   1.0", "mark"))
         bar.addWidget(
             label(f"     배치 설계     /     {'AB'[project['active']]}     ·     XY 좌표 최적화", "fine")
         )
