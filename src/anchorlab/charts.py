@@ -116,7 +116,6 @@ class Map(QWidget):
 
     def set_pointer_visible(self, visible):
         self.show_pointer = bool(visible)
-        self.setCursor(Qt.CursorShape.CrossCursor if self.show_pointer else Qt.CursorShape.BlankCursor)
         self.update()
 
     def set_data(self, result, metric, anchors, r, limits, log, title="", error=""):
@@ -278,7 +277,7 @@ class Map(QWidget):
         pt = e.position()
         if e.button() == Qt.MouseButton.MiddleButton:
             self.drag = ("pan", pt, self.camera)
-            self.setCursor(Qt.CursorShape.ClosedHandCursor if self.show_pointer else Qt.CursorShape.BlankCursor)
+            self.setCursor(Qt.CursorShape.ClosedHandCursor)
             return
         if e.button() != Qt.MouseButton.LeftButton:
             return
@@ -304,7 +303,7 @@ class Map(QWidget):
     def mouseReleaseEvent(self, e):
         d = self.drag
         self.drag = None
-        self.setCursor(Qt.CursorShape.CrossCursor if self.show_pointer else Qt.CursorShape.BlankCursor)
+        self.setCursor(Qt.CursorShape.CrossCursor)
         if not d or d[0] == "pan":
             return
         x, y = self.world(e.position())

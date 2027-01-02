@@ -198,17 +198,25 @@ def test_hide_pointer_preserves_selection_and_data(ui, qtbot):
     visible = ui.map.grab().toImage()
     charts = [ui.map, ui.delta_map, *ui.both, ui.surface, *ui.surfaces, ui.polar.chart]
     grid, selected = ui.map.data, ui.map.focus
+    cursors = [chart.cursor().shape() for chart in charts]
+    assert all(shape != Qt.CursorShape.BlankCursor for shape in cursors)
 
     ui.hide_pointer.setChecked(True)
     assert all(not chart.show_pointer for chart in charts)
-    assert all(chart.cursor().shape() == Qt.CursorShape.BlankCursor for chart in charts)
+    assert [chart.cursor().shape() for chart in charts] == cursors
     hidden = ui.map.grab().toImage()
     assert visible != hidden
     ui.map.hover = None
     assert hidden == ui.map.grab().toImage()
     ui.map.hover = ui.map.pixel(0.5, 0.5)
+    center = ui.map.pixel(0, 0).toPoint()
+    qtbot.mousePress(ui.map, Qt.MouseButton.MiddleButton, pos=center)
+    assert ui.map.cursor().shape() == Qt.CursorShape.ClosedHandCursor
+    qtbot.mouseRelease(ui.map, Qt.MouseButton.MiddleButton, pos=center)
+    assert ui.map.cursor().shape() == Qt.CursorShape.CrossCursor
     ui.hide_pointer.setChecked(False)
     assert all(chart.show_pointer for chart in charts)
+    assert [chart.cursor().shape() for chart in charts] == cursors
     assert ui.map.focus == selected and ui.map.data is grid
     assert ui.map.grab().toImage() == visible
 

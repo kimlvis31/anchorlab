@@ -428,8 +428,8 @@ class Window(QMainWindow):
             1: btn("3D 곡면", lambda: self.change_view(1), check=True),
             3: btn("방위각", lambda: self.change_view(3), check=True),
         }
-        self.hide_pointer = QCheckBox("포인터 숨김")
-        self.hide_pointer.setToolTip("커서, 선택점, 오차 타원과 좌표 팝업을 화면과 저장 이미지에서 숨깁니다.")
+        self.hide_pointer = QCheckBox("선택 표시 숨김")
+        self.hide_pointer.setToolTip("그래프의 선택점, 오차 타원과 좌표 팝업을 숨깁니다. 마우스 커서는 그대로 보입니다.")
         self.hide_pointer.toggled.connect(self.toggle_pointer)
         self.metric_key = QComboBox()
         self.metric_key.addItems(["RMSE (m)", "GDOP (×)"])

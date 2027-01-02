@@ -1108,7 +1108,7 @@
         <mxCell id="line3" source="p2" target="p3" edge="1" parent="1" style="strokeWidth=2;endArrow=block;strokeColor=#397389;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="p4" value="05    포인터 숨김&#10;&#10;커서 · 선택점 · 오차 타원&#10;좌표 팝업 숨김" parent="1" vertex="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Malgun Gothic;fontSize=21;fontStyle=1;strokeColor=#719AAF;fillColor=#F1F6FA;fontColor=#14384C;align=center;spacing=12;">
+        <mxCell id="p4" value="05    선택 표시 숨김&#10;&#10;선택점 · 오차 타원 · 팝업 숨김&#10;마우스 커서 유지" parent="1" vertex="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=0;fontFamily=Malgun Gothic;fontSize=21;fontStyle=1;strokeColor=#719AAF;fillColor=#F1F6FA;fontColor=#14384C;align=center;spacing=12;">
           <mxGeometry x="573" y="520" width="444" height="196" as="geometry" />
         </mxCell>
         <mxCell id="line4" source="p3" target="p4" edge="1" parent="1" style="strokeWidth=2;endArrow=block;strokeColor=#397389;">

@@ -26,7 +26,6 @@ class PolarChart(QWidget):
 
     def set_pointer_visible(self, visible):
         self.show_pointer = bool(visible)
-        self.setCursor(Qt.CursorShape.ArrowCursor if self.show_pointer else Qt.CursorShape.BlankCursor)
         self.update()
 
     def set_data(self, degrees, curves, metric, log, selected):

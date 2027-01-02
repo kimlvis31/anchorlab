@@ -43,7 +43,6 @@ class Surface(QWidget):
 
     def set_pointer_visible(self, visible):
         self.show_pointer = bool(visible)
-        self.setCursor(Qt.CursorShape.ArrowCursor if visible else Qt.CursorShape.BlankCursor)
         self.update()
 
     def clear_data(self, message="계산 중"):
