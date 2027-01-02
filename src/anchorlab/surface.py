@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QWidget
 class Surface(QWidget):
     picked = Signal(float, float)
     zoomRequested = Signal(float)
+    cameraChanged = Signal(object)
     _stops = ("#254485", "#2075b6", "#149caa", "#59c595", "#ead661", "#f18b45", "#c83f42")
 
     def __init__(self, parent=None):
@@ -16,6 +17,9 @@ class Surface(QWidget):
         self.x = self.y = self.values = None
         self.anchors, self.selected, self.limits = [], None, (0.0, 1.0)
         self.log, self.unit = False, "m"
+        self.show_pointer = True
+        self.title = ""
+        self._empty_message = "계산 중"
         self.azimuth, self.elevation, self.height_scale = -0.8, 0.65, 1.0
         self.pan = QPointF(0, 0)
         self._last = self._press = None
@@ -37,9 +41,40 @@ class Surface(QWidget):
         self.log, self.unit = bool(log), unit
         self.update()
 
+    def set_pointer_visible(self, visible):
+        self.show_pointer = bool(visible)
+        self.setCursor(Qt.CursorShape.ArrowCursor if visible else Qt.CursorShape.BlankCursor)
+        self.update()
+
+    def clear_data(self, message="계산 중"):
+        """Remove stale results and show a status message until data arrives."""
+        self.x = self.y = self.values = None
+        self.anchors, self.selected = [], None
+        self._empty_message = str(message)
+        self.update()
+
+    def set_camera(self, camera):
+        """Apply a cameraChanged state without emitting it again.
+
+        State is (azimuth, elevation, pan_x, pan_y, dragging). Height is
+        intentionally independent so each panel can retain its own scale.
+        """
+        azimuth, elevation, pan_x, pan_y, dragging = camera
+        self.azimuth, self.elevation = float(azimuth), float(elevation)
+        self.pan = QPointF(float(pan_x), float(pan_y))
+        self._dragging = bool(dragging)
+        self.update()
+
+    def _emit_camera(self):
+        self.cameraChanged.emit((
+            self.azimuth, self.elevation, self.pan.x(), self.pan.y(), self._dragging
+        ))
+
     def reset_view(self):
         self.azimuth, self.elevation = -0.8, 0.65
         self.pan = QPointF(0, 0)
+        self._dragging = False
+        self._emit_camera()
         self.update()
 
     def set_height(self, value):
@@ -64,11 +99,15 @@ class Surface(QWidget):
             a.blueF() * (1 - f) + b.blueF() * f,
         )
 
+    def _plot_scale(self):
+        # Reserve label margins even when each comparison panel gets half the width.
+        return min((self.width() - 80) * 0.68, self.height() * 0.66)
+
     def _project(self, x, y, z):
         ca, sa = math.cos(self.azimuth), math.sin(self.azimuth)
         ce, se = math.cos(self.elevation), math.sin(self.elevation)
         rx, ry = ca * x - sa * y, sa * x + ca * y
-        scale = min(self.width() * 0.68, self.height() * 0.66)
+        scale = self._plot_scale()
         return QPointF(
             self.width() * 0.48 + self.pan.x() + scale * rx,
             self.height() * 0.59 + self.pan.y() + scale * (-se * ry - ce * z),
@@ -86,7 +125,8 @@ class Surface(QWidget):
         p.fillRect(self.rect(), QColor("white"))
         p.setPen(QColor("#142f46"))
         if self.values is None:
-            p.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, "계산 중")
+            p.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, self._empty_message)
+            self._draw_title(p)
             p.end()
             return
         nx, ny = len(self.x), len(self.y)
@@ -137,15 +177,21 @@ class Surface(QWidget):
         p.drawText(yp + QPointF(4, 14), "Y (m)")
         p.drawText(xp + QPointF(4, 28), f"{self.x[-1]:.4g}")
         p.drawText(yp + QPointF(4, 28), f"{self.y[-1]:.4g}")
-        p.drawText(o + QPointF(-32, 15), f"{self.x[0]:.4g}, {self.y[0]:.4g}")
+        origin_label = f"{self.x[0]:.4g}, {self.y[0]:.4g}"
+        label_x = min(max(3, o.x() - 32), self.width() - p.fontMetrics().horizontalAdvance(origin_label) - 3)
+        p.drawText(QPointF(label_x, o.y() + 15), origin_label)
         p.drawText(zp + QPointF(4, -4), "GDOP (×)" if self.unit in ("×", "gdop") else "RMSE (m)")
         p.drawText(o + QPointF(4, -4), f"{self.limits[0]:.4g}")
         p.drawText(zp + QPointF(4, 12), f"{self.limits[1]:.4g}")
+        labels = []
         for name, x, y in self.anchors:
             a, b = self._xy(x, y)
             point = self._project(a, b, 0)
             p.setBrush(QColor("#142f46"))
             p.drawEllipse(point, 4, 4)
+            if any((point - other).manhattanLength() < 26 for other in labels):
+                continue
+            labels.append(point)
             p.drawText(
                 point
                 + QPointF(
@@ -154,18 +200,38 @@ class Surface(QWidget):
                 ),
                 str(name)[:4],
             )
-        if self.selected is not None:
+        if self.show_pointer and self.selected is not None:
             a, b = self._xy(*self.selected)
             i = int(np.argmin(abs(self.x - self.selected[0])))
             j = int(np.argmin(abs(self.y - self.selected[1])))
             f = self._fraction(float(self.values[j, i]))
             if not np.isfinite(self.values[j, i]) or not math.isfinite(f):
+                self._draw_title(p)
                 p.end()
                 return
             point = self._project(a, b, f * 0.45 * self.height_scale)
             p.setBrush(QColor("#f18b45"))
             p.drawEllipse(point, 5, 5)
+        self._draw_title(p)
         p.end()
+
+    def _draw_title(self, painter):
+        if not self.title:
+            return
+        painter.save()
+        font = painter.font()
+        font.setBold(True)
+        painter.setFont(font)
+        metrics = painter.fontMetrics()
+        text = metrics.elidedText(str(self.title), Qt.TextElideMode.ElideRight, max(0, self.width() - 32))
+        bounds = metrics.boundingRect(text).adjusted(-8, -5, 8, 5)
+        bounds.moveTopLeft(self.rect().topLeft() + QPointF(8, 8).toPoint())
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(255, 255, 255, 235))
+        painter.drawRoundedRect(bounds, 4, 4)
+        painter.setPen(QColor("#142f46"))
+        painter.drawText(bounds.adjusted(8, 5, -8, -5), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, text)
+        painter.restore()
 
     def wheelEvent(self, event):
         delta = event.angleDelta().y()
@@ -193,6 +259,8 @@ class Surface(QWidget):
         elif self._dragging and self._button == Qt.MouseButton.MiddleButton:
             self.pan += delta
         self._last = event.position()
+        if self._dragging:
+            self._emit_camera()
         self.update()
 
     def mouseReleaseEvent(self, event):
@@ -210,7 +278,7 @@ class Surface(QWidget):
                 f = np.clip((data - lo) / (hi - lo), 0, 1) if hi > lo else np.zeros_like(data)
             f = np.where(np.isfinite(self.values) & (self.values > 0 if self.log else True), f, np.nan)
             ca, sa = math.cos(self.azimuth), math.sin(self.azimuth)
-            scale = min(self.width() * 0.68, self.height() * 0.66)
+            scale = self._plot_scale()
             px = self.width() * 0.48 + self.pan.x() + scale * (ca * xx - sa * yy)
             py = (
                 self.height() * 0.59
@@ -226,6 +294,9 @@ class Surface(QWidget):
                 j, i = np.unravel_index(np.nanargmin(distances), distances.shape)
                 if distances[j, i] <= 400:
                     self.picked.emit(float(self.x[i]), float(self.y[j]))
+        was_dragging = self._dragging
         self._last = self._press = self._button = None
         self._dragging = False
+        if was_dragging:
+            self._emit_camera()
         self.update()

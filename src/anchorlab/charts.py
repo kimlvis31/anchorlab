@@ -111,7 +111,13 @@ class Map(QWidget):
         self.title = ""
         self.cov = None
         self.show_ellipse = True
+        self.show_pointer = True
         self.setCursor(Qt.CursorShape.CrossCursor)
+
+    def set_pointer_visible(self, visible):
+        self.show_pointer = bool(visible)
+        self.setCursor(Qt.CursorShape.CrossCursor if self.show_pointer else Qt.CursorShape.BlankCursor)
+        self.update()
 
     def set_data(self, result, metric, anchors, r, limits, log, title="", error=""):
         self.anchors = anchors
@@ -182,7 +188,7 @@ class Map(QWidget):
             p.setPen(QPen(QColor(255, 255, 255, 205), 1.35, Qt.PenStyle.DashLine))
             for a, b in zip(boundary, boundary[1:] + boundary[:1]):
                 p.drawLine(self.pixel(*a), self.pixel(*b))
-        if self.focus:
+        if self.show_pointer and self.focus:
             q = self.pixel(*self.focus)
             if self.show_ellipse and self.cov is not None:
                 a, b, angle, _, _ = ellipse(self.cov, self.focus)
@@ -236,7 +242,7 @@ class Map(QWidget):
         p.setFont(font(11, True))
         p.drawText(QRectF(box.left(), box.bottom() + 22, box.width(), 18), CENTER, "X (m)")
         p.drawText(QRectF(box.right() + 3, box.center().y() - 12, 32, 22), CENTER, "Y (m)")
-        if self.hover and box.contains(self.hover) and not self.drag:
+        if self.show_pointer and self.hover and box.contains(self.hover) and not self.drag:
             x, y = self.world(self.hover)
             d = self.data
             if abs(x) < r and abs(y) < r:
@@ -272,7 +278,7 @@ class Map(QWidget):
         pt = e.position()
         if e.button() == Qt.MouseButton.MiddleButton:
             self.drag = ("pan", pt, self.camera)
-            self.setCursor(Qt.CursorShape.ClosedHandCursor)
+            self.setCursor(Qt.CursorShape.ClosedHandCursor if self.show_pointer else Qt.CursorShape.BlankCursor)
             return
         if e.button() != Qt.MouseButton.LeftButton:
             return
@@ -298,7 +304,7 @@ class Map(QWidget):
     def mouseReleaseEvent(self, e):
         d = self.drag
         self.drag = None
-        self.setCursor(Qt.CursorShape.CrossCursor)
+        self.setCursor(Qt.CursorShape.CrossCursor if self.show_pointer else Qt.CursorShape.BlankCursor)
         if not d or d[0] == "pan":
             return
         x, y = self.world(e.position())

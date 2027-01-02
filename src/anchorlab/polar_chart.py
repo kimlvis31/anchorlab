@@ -19,9 +19,15 @@ class PolarChart(QWidget):
         self._metric = "rmse"
         self.log = False
         self.selected = 0.0
+        self.show_pointer = True
         self._dragging = False
         self.setMinimumSize(280, 260)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+
+    def set_pointer_visible(self, visible):
+        self.show_pointer = bool(visible)
+        self.setCursor(Qt.CursorShape.ArrowCursor if self.show_pointer else Qt.CursorShape.BlankCursor)
+        self.update()
 
     def set_data(self, degrees, curves, metric, log, selected):
         angles = np.asarray(degrees, dtype=float)
@@ -147,23 +153,24 @@ class PolarChart(QWidget):
                         )
                     )
                 painter.drawPath(path)
-            a = math.radians(self.selected)
-            painter.setPen(QPen(QColor("#364f60"), 1, Qt.PenStyle.DashLine))
-            painter.drawLine(
-                center, QPointF(center.x() + radius * math.cos(a), center.y() - radius * math.sin(a))
-            )
-            if len(self.degrees):
-                index = int(np.argmin(np.abs((self.degrees - self.selected + 180) % 360 - 180)))
-                for name, values in self.curves.items():
-                    f = self._fraction(values[index], lower, upper)
-                    if f is None:
-                        continue
-                    point = QPointF(
-                        center.x() + radius * f * math.cos(a), center.y() - radius * f * math.sin(a)
-                    )
-                    painter.setPen(QPen(QColor("white"), 2))
-                    painter.setBrush(QColor(self.COLORS.get(name, "#526d7b")))
-                    painter.drawEllipse(point, 4.5, 4.5)
+            if self.show_pointer:
+                a = math.radians(self.selected)
+                painter.setPen(QPen(QColor("#364f60"), 1, Qt.PenStyle.DashLine))
+                painter.drawLine(
+                    center, QPointF(center.x() + radius * math.cos(a), center.y() - radius * math.sin(a))
+                )
+                if len(self.degrees):
+                    index = int(np.argmin(np.abs((self.degrees - self.selected + 180) % 360 - 180)))
+                    for name, values in self.curves.items():
+                        f = self._fraction(values[index], lower, upper)
+                        if f is None:
+                            continue
+                        point = QPointF(
+                            center.x() + radius * f * math.cos(a), center.y() - radius * f * math.sin(a)
+                        )
+                        painter.setPen(QPen(QColor("white"), 2))
+                        painter.setBrush(QColor(self.COLORS.get(name, "#526d7b")))
+                        painter.drawEllipse(point, 4.5, 4.5)
         finally:
             painter.end()
 

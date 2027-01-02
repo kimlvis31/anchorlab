@@ -395,6 +395,11 @@ class Window(QMainWindow):
         a.addWidget(self.radius_slider)
         add("목표 격자 간격 (m)", "step", 0.0001, 100, 4, 0.005)
         add("목표 RMSE (m)", "threshold", 0, 10000, 5, 0.01)
+        self.rmse_cap = Spin(0, 1e9, 6, 0.1)
+        self.rmse_cap.setSpecialValueText("자동")
+        self.rmse_cap.setToolTip("0은 자동입니다. 상한 이상은 같은 색과 높이로 표시하며 통계와 원본 값은 유지합니다.")
+        self.rmse_cap.valueChanged.connect(self.render)
+        field("표시 상한 RMSE (m)", self.rmse_cap)
         self.cut = [Spin(0, 1000, 3, 0.1) for i in range(2)]
         for i, s in enumerate(self.cut):
             s.valueChanged.connect(lambda val, j=i: self.exclude(j, val))
@@ -415,10 +420,17 @@ class Window(QMainWindow):
         a.addWidget(self.detail)
 
     def build_chart(self, main):
-        self.tabs = [
-            btn(s, lambda j=i: self.change_view(j), check=True)
-            for i, s in enumerate(["2D 지도", "3D 곡면", "배치 비교", "방위각"])
-        ]
+        self.side_by_side = QCheckBox("A/B 나란히")
+        self.side_by_side.setToolTip("배치 A와 B를 공통 눈금으로 표시하고 두 시점을 동기화합니다.")
+        self.side_by_side.toggled.connect(self.toggle_comparison)
+        self.tabs = {
+            0: btn("2D 지도", lambda: self.change_view(2 if self.side_by_side.isChecked() else 0), check=True),
+            1: btn("3D 곡면", lambda: self.change_view(1), check=True),
+            3: btn("방위각", lambda: self.change_view(3), check=True),
+        }
+        self.hide_pointer = QCheckBox("포인터 숨김")
+        self.hide_pointer.setToolTip("커서, 선택점, 오차 타원과 좌표 팝업을 화면과 저장 이미지에서 숨깁니다.")
+        self.hide_pointer.toggled.connect(self.toggle_pointer)
         self.metric_key = QComboBox()
         self.metric_key.addItems(["RMSE (m)", "GDOP (×)"])
         self.log = QCheckBox("로그 척도")
@@ -441,7 +453,8 @@ class Window(QMainWindow):
         self.stop_btn.hide()
         main.addLayout(
             row(
-                *self.tabs,
+                *self.tabs.values(),
+                self.side_by_side,
                 None,
                 self.metric_key,
                 self.log,
@@ -464,6 +477,7 @@ class Window(QMainWindow):
                 self.gridinfo,
                 None,
                 self.diff,
+                self.hide_pointer,
                 self.height_text,
                 self.z,
                 8,
@@ -475,19 +489,22 @@ class Window(QMainWindow):
         box.addWidget(self.stack, 1)
         self.map = Map()
         self.surface = Surface()
-        pair = widget("pair")
-        split = layout(pair, True)
+        self.map_pair = widget("pair")
+        split = layout(self.map_pair, True)
         self.both = [Map(False), Map(False)]
         for i, m in enumerate(self.both):
             split.addWidget(m, 1)
             m.cameraChanged.connect(self.both[1 - i].set_camera)
+        self.surface_pair = widget("pair")
+        split3d = layout(self.surface_pair, True)
+        self.surfaces = [Surface(), Surface()]
+        for i, surface in enumerate(self.surfaces):
+            split3d.addWidget(surface, 1)
+            surface.cameraChanged.connect(self.surfaces[1 - i].set_camera)
         self.delta_map = Map(False)
-        self.delta_map.picked.connect(self.pick)
-        self.empty = label("계산 중", "heading")
-        self.empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        for w in (self.map, self.surface, pair, self.empty, self.delta_map):
+        for w in (self.map, self.surface, self.map_pair, self.surface_pair, self.delta_map):
             self.stack.addWidget(w)
-        for w in (self.map, self.surface, *self.both):
+        for w in (self.map, self.surface, *self.both, *self.surfaces, self.delta_map):
             w.picked.connect(self.pick)
             w.zoomRequested.connect(
                 lambda factor: self.set_radius(self.project["radius"] * factor)
@@ -526,8 +543,20 @@ class Window(QMainWindow):
         self.metric_key.currentIndexChanged.connect(self.render)
         self.log.toggled.connect(self.render)
 
+    def toggle_comparison(self, enabled):
+        if self.view in (0, 2):
+            self.change_view(2 if enabled else 0)
+        elif self.view == 1:
+            self.render()
+
+    def toggle_pointer(self, hidden):
+        self.circle.setEnabled(not hidden)
+        for chart in (self.map, *self.both, self.delta_map, self.polar.chart, self.surface, *self.surfaces):
+            chart.set_pointer_visible(not hidden)
+
     def height_change(self, v):
-        self.surface.set_height(v / 100)
+        for surface in (self.surface, *self.surfaces):
+            surface.set_height(v / 100)
         self.height_text.setText(f"높이 ×{v / 100:g}")
 
     def reset_view(self):
@@ -537,7 +566,7 @@ class Window(QMainWindow):
         self.reset_map_view()
 
     def reset_map_view(self):
-        for item in (self.map, self.surface, self.delta_map, *self.both):
+        for item in (self.map, self.surface, self.delta_map, *self.both, *self.surfaces):
             item.reset_view()
         self.z.setValue(100)
 
@@ -561,8 +590,13 @@ class Window(QMainWindow):
         ):
             item.setVisible(not polar)
         self.polar.side.setVisible(polar)
-        for j, b in enumerate(self.tabs):
-            b.setChecked(i == j)
+        if i in (0, 2):
+            self.side_by_side.blockSignals(True)
+            self.side_by_side.setChecked(i == 2)
+            self.side_by_side.blockSignals(False)
+        self.side_by_side.setVisible(not polar)
+        for j, b in self.tabs.items():
+            b.setChecked(j == (0 if i == 2 else i))
         self.diff.setVisible(i == 2)
         self.height_text.setVisible(i == 1)
         self.z.setVisible(i == 1)
@@ -862,8 +896,8 @@ class Window(QMainWindow):
             self.status_text()
             return
         d = self.results[i]
-        both = self.view == 2
-        difference = both and self.diff.isChecked()
+        both = self.side_by_side.isChecked()
+        difference = self.view == 2 and self.diff.isChecked()
         self.log.setEnabled(not difference)
         log = self.log.isChecked() and not difference
         idx = range(2) if both else [i]
@@ -890,13 +924,22 @@ class Window(QMainWindow):
             self.limits_cache.clear()
         elif any(self.results) and (not difference or delta is not None):
             limits = self.limits_cache.setdefault(key, limits)
+        self.rmse_cap.setEnabled(metric == "rmse" and not difference)
+        cap = self.rmse_cap.value() if self.rmse_cap.isEnabled() else 0
+        if cap:
+            limits = (min(limits[0], cap / 10) if log else 0.0, cap)
         self.scale.data = (
             *limits,
             log,
-            ("Δ " if difference else "") + self.metric_key.currentText(),
+            ("Δ " if difference else "") + self.metric_key.currentText() + (" · 상한" if cap else ""),
         )
         self.scale.update()
-        self.stack.setCurrentIndex(self.view)
+        if self.view == 1:
+            self.stack.setCurrentWidget(self.surface_pair if both else self.surface)
+        elif difference:
+            self.stack.setCurrentWidget(self.delta_map)
+        else:
+            self.stack.setCurrentWidget(self.map_pair if both else self.map)
         data = self.compare_stats()
         for j in idx:
             a = [
@@ -905,18 +948,19 @@ class Window(QMainWindow):
             ]
             t = self.results[j]
             s = data[j]
-            title = ""
+            title = f"배치 {'AB'[j]}" if both else ""
             if both and s:
-                title = f"{'AB'[j]}    목표 {num(s['percent'])}%    ·    공통 P95 {num(s['p95'])} m"
+                title += f"    목표 {num(s['percent'])}%    ·    공통 P95 {num(s['p95'])} m"
             if self.view == 1:
+                surface = self.surfaces[j] if both else self.surface
+                surface.title = title
                 if t is None or not s["valid"]:
-                    self.stack.setCurrentIndex(3)
-                    self.empty.setText(
+                    surface.clear_data(
                         self.errors[j]
                         or ("계산 중" if self.busy else "표시할 유효 셀이 없습니다.")
                     )
                 else:
-                    self.surface.set_data(
+                    surface.set_data(
                         t["x"],
                         t["y"],
                         np.where(t["mask"], t[metric], np.nan),
@@ -926,12 +970,11 @@ class Window(QMainWindow):
                         log,
                         "m" if metric == "rmse" else "×",
                     )
-            else:
+            elif not difference:
                 (self.both[j] if both else self.map).set_data(
                     t, metric, a, r, limits, log, title, self.errors[j]
                 )
         if difference:
-            self.stack.setCurrentWidget(self.delta_map)
             self.delta_map.set_data(
                 delta,
                 metric,
@@ -997,12 +1040,15 @@ class Window(QMainWindow):
                 m.show_ellipse = self.circle.isChecked()
                 m.cov = point["cov"] if point and point["valid"] else None
                 m.update()
+            surface = self.surfaces[j]
+            surface.selected = (
+                xy if max(map(abs, xy)) <= p["radius"] and point and point["valid"] else None
+            )
+            surface.update()
         d = points[i]
         self.delta_map.focus = xy
         self.delta_map.update()
-        self.surface.selected = (
-            xy if max(map(abs, xy)) <= p["radius"] and d and d["valid"] else None
-        )
+        self.surface.selected = self.surfaces[i].selected
         if self.view == 1:
             self.surface.update()
         where = inside(hull(self.anchors()), *xy)
@@ -1174,10 +1220,15 @@ class Window(QMainWindow):
             self.results,
             ["rmse", "gdop"][self.metric_key.currentIndex()],
         )
+        view_name = ["map", "surface", "compare"][self.view]
+        if self.view == 2 and self.diff.isChecked():
+            view_name = "difference"
+        elif self.view == 1 and self.side_by_side.isChecked():
+            view_name = "compare_surface"
         report = dict(
-            views="difference"
-            if self.view == 2 and self.diff.isChecked()
-            else ["map", "surface", "compare"][self.view],
+            views=view_name,
+            pointer_visible=not self.hide_pointer.isChecked(),
+            rmse_display_cap_m=(self.rmse_cap.value() or None) if self.rmse_cap.isEnabled() else None,
             log=self.scale.data[2],
             limits=list(self.scale.data[:2]),
             scale_locked=self.lock_scale.isChecked(),
